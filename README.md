@@ -8,6 +8,8 @@ Une application de bureau libre pour comprendre son réseau : appareils, service
 
 **Bêta 1.0.0-beta.1 · macOS 13 ou plus récent, Intel et Apple Silicon · Windows 10/11 x64.** Les contrôles natifs Windows et macOS sont exécutés par GitHub Actions avant la publication des téléchargements. La recette locale et ses limites sont conservées dans `verification/`. Les appareils et firmwares réels restent à vérifier selon leur connecteur.
 
+Qualification actuelle : macOS 15 Intel et Apple Silicon, et machine Windows GitHub. **macOS 26 reste à qualifier** après un blocage du moteur sur le runner GitHub 26.7.2 ; voir le [rapport détaillé](verification/VERIFICATION.md). Le minimum macOS 13 déclaré par le moteur ne signifie pas que toutes les versions ont été testées.
+
 ## Installer et commencer
 
 - **Mac** : ouvrir le DMG, glisser **Reseau maison Local** dans Applications, puis l’ouvrir normalement.

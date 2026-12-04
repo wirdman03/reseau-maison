@@ -2,6 +2,14 @@
 
 Recette du 4 décembre 2026. Données, comptes et clés exclusivement fictifs. Aucun réseau personnel ni service en production modifié.
 
+## Publication GitHub
+
+La [bêta publique](https://github.com/wirdman03/reseau-maison/releases/tag/v1.0.0-beta.1) a été produite depuis le commit `7bb82b1e333ae93299c32008e41e696194e2361a`. Les jobs Windows, macOS Intel 15 et publication du [workflow 47378055938](https://github.com/wirdman03/reseau-maison/actions/runs/47378055938) ont réussi. Ils contrôlent le lancement du vrai paquet sur un profil vierge, l’accès authentifié, les accès mémorisés chiffrés et leur reprise après fermeture. Les reçus JSON et les sommes SHA-256 accompagnent les téléchargements.
+
+Le coffre Windows utilise DPAPI directement, sans dépendre de la clé du profil Chromium. Ses trois tests spécifiques passent sur Windows, dont une lecture dans un nouveau processus et le refus d’un fichier chiffré modifié ou associé à une autre référence. Les 28 tests Node incluent les scénarios Python exécutés avec le moteur distribué.
+
+**macOS 26 reste à qualifier.** Sur le runner Apple Silicon GitHub macOS 26.7.2, le moteur Python du paquet n’a pas démarré dans le délai imparti. Cet essai n’est pas déclaré réussi ; la cause précise n’est pas encore établie. Le contrôle Mac publié utilise macOS 15 Intel, complété par la recette locale Apple Silicon ci-dessous. Ne pas extrapoler ces résultats à toutes les versions de macOS.
+
 ## Réussi
 
 - 12 scénarios Python : état initial vide, accès natif obligatoire, consentement, refus d’origine étrangère, connexion puis activation séparées, services HTTP protégés, hôte extérieur, choix Home Assistant, validation JSON, secrets absents du fichier de configuration et reprise des références de coffre.
@@ -16,7 +24,7 @@ Recette du 4 décembre 2026. Données, comptes et clés exclusivement fictifs. A
 
 ## Limites à conserver
 
-**Windows n’a pas été exécuté sur un PC dans cette recette.** Les tests CNG/DPAPI et le lancement natif sont préparés dans le workflow GitHub Windows ; ils ne sont pas déclarés passés. Le ZIP est livré comme bêta Windows à qualifier. L’installateur NSIS n’est pas livré : son outil de compilation Intel est resté bloqué sur le Mac et la tentative a été arrêtée ; le script Windows permet de le construire sur Windows. L’archive compilée sur Mac conserve certaines métadonnées/icônes de l’exécutable Electron.
+La recette locale initiale n’avait pas exécuté Windows et la compilation NSIS depuis le Mac était restée bloquée. La publication GitHub décrite plus haut complète cette limite : Windows natif, CNG/DPAPI, ZIP et installateur NSIS sont maintenant qualifiés sur une machine de test GitHub Windows. Cela ne constitue pas un essai physique sur chaque PC ni chaque version de Windows. Certaines métadonnées/icônes de l’exécutable Electron sont conservées.
 
 Le mode Intel a été testé sous Rosetta sur le Mac Apple Silicon, pas sur un Mac Intel physique. macOS 13 est le minimum déclaré par Electron ; l’essai réel a été fait sur ce Mac, pas sur chaque version de macOS.
 
@@ -24,4 +32,4 @@ Les paquets n’ont pas de certificat de distribution de l’éditeur. Le Mac es
 
 La compatibilité des firmwares Zyxel et des installations réelles Home Assistant/Plex dépend de leurs versions et droits. Les autres box disposent seulement d’une identification limitée tant qu’un connecteur spécifique n’est pas développé. Aucun débit, câblage ou utilisateur absent des sources n’est inventé. La surveillance s’arrête avec l’application.
 
-Les reçus JSON voisins détaillent les contrôles. Le code source et les paquets sont prêts à transmettre ; aucun nouveau dépôt GitHub n’a été publié pendant cette tâche.
+Les reçus JSON voisins détaillent la recette locale initiale. Les reçus joints à la release décrivent les contrôles de publication ; ne pas confondre leurs périmètres.
