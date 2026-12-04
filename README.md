@@ -6,7 +6,7 @@
 
 Une application de bureau libre pour comprendre son réseau : appareils, services, connexions et domotique, avec des plans personnels et une disposition automatique fondée sur les liens connus.
 
-**Bêta 1.0.0-beta.1 · macOS 13 ou plus récent, Intel et Apple Silicon · Windows 10/11 x64.** Les contrôles natifs Windows et macOS sont exécutés par GitHub Actions avant la publication des téléchargements. La recette locale et ses limites sont conservées dans `verification/`. Les appareils et firmwares réels restent à vérifier selon leur connecteur.
+**Bêta 1.1.0-beta.1 · macOS 13 ou plus récent, Intel et Apple Silicon · Windows 10/11 x64.** Les contrôles natifs Windows et macOS sont exécutés par GitHub Actions avant la publication des téléchargements. La recette locale et ses limites sont conservées dans `verification/`. Les appareils et firmwares réels restent à vérifier selon leur connecteur.
 
 Qualification actuelle : macOS 15 Intel et Apple Silicon, et machine Windows GitHub. **macOS 26 reste à qualifier** après un blocage du moteur sur le runner GitHub 26.7.2 ; voir le [rapport détaillé](verification/VERIFICATION.md). Le minimum macOS 13 déclaré par le moteur ne signifie pas que toutes les versions ont été testées.
 
@@ -22,13 +22,28 @@ L’accueil propose les vues à activer, une identification locale facultative, 
 
 ![Accueil sans données personnelles](docs/accueil.png)
 
+## Utilisable avec tout fournisseur
+
+Le plan accepte toute marque de box, tout hébergeur, VPN, tunnel ou relais. **Ajouter un élément** permet de déclarer et modifier les lieux, box, réseaux, serveurs, applications et appareils. Les lumières, prises et capteurs déclarés apparaissent aussi en domotique avec des noms de systèmes libres. Aucun connecteur particulier ne conditionne l’utilisation du plan.
+
+Pour les données, les méthodes génériques complètent les lecteurs spécialisés : HTTP(S), TCP, DNS, cache de voisins Mac/Windows sans scan, import CSV/JSON avec choix des champs, et API JSON actualisée avec Bearer, HTTP Basic ou un en-tête de clé personnalisé. Les identifiants sont stables, les rattachements restent explicites et les champs non choisis ne sont pas conservés.
+
+**Universel pour organiser et adapter ne signifie pas une lecture automatique de toutes les API propriétaires.** Les données non exposées par un équipement restent inconnues. Le cache local est partiel ; un export ne devient pas une mesure en direct. Une API JSON peut être configurée dans l’interface ; un protocole différent peut être ajouté au code libre.
+
+[Adapter avec votre IA : guide et prompt](docs/ADAPTER-AVEC-UNE-IA.md) · [Skill prêt à utiliser](skills/adapter-reseau/SKILL.md). L’interface propose un export volontaire du contexte déclaré, sans clés du coffre et sans envoi à un modèle.
+
 ## Les connexions disponibles
 
 | Source | Lectures proposées | Limite |
 | --- | --- | --- |
 | Zyxel NR | Session personnelle, associations Wi-Fi 2,4/5 GHz et clients du modem | Protocole qualifié sur équipement fictif. Autres modèles/firmwares à vérifier. Aucun réglage écrit. |
 | Autre box | Vérification de l’adresse indiquée | Ne découvre pas ses clients sans connecteur adapté. |
-| HTTP / HTTPS | Disponibilité, latence et accès protégé | Ne fournit pas le trafic ni les utilisateurs. |
+| HTTP / HTTPS | Disponibilité, latence et accès protégé, sur un chemin choisi | Ne fournit pas le trafic ni les utilisateurs. |
+| TCP / DNS | Contrôle d’une IP et d’un port précis | Pas de balayage ni de mesure de toute la connexion. |
+| Voisins locaux | Cache ARP macOS / Get-NetNeighbor Windows, interface au choix | Partiel ; ne prouve ni présence actuelle ni liste complète de la box. |
+| Export CSV / JSON | Champs et rattachements choisis, toute provenance | Import ponctuel ; pas de présence actuelle déduite. |
+| API JSON | GET actualisé, champs choisis ou contrat v2 | Seulement les données effectivement exposées et autorisées. |
+| Déclaration manuelle | Tous les rôles du plan et les objets domotiques | Configuration déclarée, pas de télémétrie. |
 | Home Assistant | Entités choisies et leurs états | Jeton personnel requis, aucune commande sur les appareils. |
 | Plex | Sessions, lecteurs et débit annoncé par Plex | Clé personnelle requise ; aucun titre de média collecté par défaut. |
 | Tailscale local | Pairs et trajets communiqués par le CLI | Application Tailscale déjà installée et connectée. Aucune route ou ACL changée. |

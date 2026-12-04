@@ -11,7 +11,7 @@ export function entries(data){
   const known=raw.hardwareId&&inventory[raw.hardwareId]||{},p=raw.personId&&(profile.people||[]).find(p=>p.id===raw.personId),person=personIdentity(p?.name||known.owner||raw.owner,known.name||raw.name),type=raw.type;
   const stale=!!raw.stale||!!raw.checkedAt&&!current(raw.checkedAt,45000),presence=stale?'unknown':raw.presence;
   const name=known.name||raw.name,ips=raw.ips||[],connectionType=known.transport||raw.connectionType||'unknown';
-  const category=type==='host'?'servers':['site','router','network'].includes(type)?'network':type==='access'?'access':type==='service'?'services':type==='reference'||known.purpose==='domotique'||raw.systems?.length?'domotique':!local(raw)?'remote':connectionType==='wifi'?'wifi':connectionType==='ethernet'?'ethernet':'unknown';
+  const category=type==='host'?'servers':['site','router','network'].includes(type)?'network':type==='access'?'access':type==='service'?'services':type==='reference'||known.purpose==='domotique'||raw.systems?.length||['light','outlet','sensor','camera','appliance','switch','fan','cover','climate'].includes(raw.kind)?'domotique':!local(raw)?'remote':connectionType==='wifi'?'wifi':connectionType==='ethernet'?'ethernet':'unknown';
   return {...raw,name,kind:known.kind||raw.kind||'device',type,ips,person,owner:person?.name||raw.owner,systems:raw.systems||[],bands:raw.bands||[],category,connectionType,source:'network',key:raw.id,catalogEntry:true,stale,presence,online:presence==='online',state:presence,scope:local(raw)?'home':raw.siteId?'outside':'unknown',checkedAt:raw.checkedAt,path:raw.description||raw.provider||connectionType,classificationEvidence:known.evidence||'Identifiant fourni par '+(raw.connectorId||'la configuration')+'.',evidence:'Une identité, un trajet et une mesure restent des informations distinctes.',primaryIP:primaryIP(ips),color:person?.color||deviceColor(raw.id),legacyNames:[],status:genericStatus({...raw,stale,presence})};
  });
 }
@@ -51,9 +51,10 @@ export function networkGraph(data,focus='all',options={}){
   const peers=groups.get(group)||[],index=peers.length;peers.push(e);groups.set(group,peers);
   const parent=by.get(group),x=wifi?(parent?.x||200)+index*220:parent?.x||-250,y=wifi?80:1160-index%2*230;
   const n=add({...e,role:'client',width:176,height:192,x:x+(wifi?0:Math.floor(index/2)*250),y,clientGroup:wifi?'wifi':'remote',accessColumnId:group,declared:false,ipLabel:primaryIP(e.ips)});
-  if(wifi)edge(e.id,group,'membership',{evidence:e.stale?'unknown':'observed',transport:'Wi-Fi '+e.bands.join(' / ')});
+  if(wifi)edge(e.id,group,'membership',{evidence:e.declared?'configured':e.stale||e.presence!=='online'?'unknown':'observed',transport:'Wi-Fi '+e.bands.join(' / ')});
  }
- for(const e of all){if(e.type==='service')edge(e.hostId,e.id,'hebergement');else if(e.parentId)edge(e.id,e.parentId,'membership');}
+ for(const e of all){if(e.type==='service'&&e.hostId)edge(e.hostId,e.id,'hebergement');else if(e.parentId||e.networkId||e.siteId)edge(e.id,e.parentId||e.networkId||e.siteId,'membership');}
+ for(const n of nodes){const parent=n.clientGroup==='wifi'?n.accessColumnId:resolve(n.hostId||n.parentId||n.networkId||n.siteId);if(parent&&parent!==n.id&&by.has(parent))n.layoutParentId=parent;}
  for(const l of data?.network?.links||[])edge(l.from,l.to,l.kind,{...l,id:l.id});
  const device=n=>({key:n.id,deviceId:n.id,name:n.name,person:n.person,color:n.color,kind:n.kind,ips:n.ips,traffic:n.traffic});
  const light=(id,d)=>{const n=by.get(resolve(id));if(n&&!n.activityDevices.some(v=>v.key===d.key))n.activityDevices.push(d);};

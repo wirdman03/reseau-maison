@@ -39,7 +39,7 @@ class GuidedHandler(Handler):
   if self.headers.get('Origin') not in self.server.allowed_origins:return self.send(403,{'error':'origin_refused'})
   if not self.require_auth():return
   if self.headers.get('Content-Type')!='application/json':return self.send(415,{'error':'json_required'})
-  actions={'choices':'choices','detect':'detect','test':'test','enable':'enable','disconnect':'disconnect','finish':'finish'}
+  actions={name:name.replace('-','_') for name in ['choices','detect','test','enable','disconnect','finish','upsert','remove','assistant-export']}
   name=actions.get(path.rsplit('/',1)[-1])
   if not name:return self.send(404,{'error':'not_found'})
   try:
@@ -50,7 +50,7 @@ class GuidedHandler(Handler):
    return self.send(200,result)
   except ValueError as e:
    # Known local validation messages only; never echo a provider exception.
-   message=str(e) if str(e).startswith(('Choisis','Choix','Indique','Autorise','Renseigne','Utilise','Cette','Cette','Ce ','Le ','La ','Les ','L’','L’inventaire','Liste','Préfixe','Connexion','Trop ','Tailscale','Port ','Adresse','Réponse')) else 'La connexion n’a pas pu être validée. Vérifie l’adresse, les droits et les identifiants.'
+   message=str(e) if str(e).startswith(('Choisis','Choix','Chaque','Cet ','Indique','Autorise','Renseigne','Utilise','Cette','Cette','Ce ','Le ','La ','Les ','L’','L’inventaire','Liste','Préfixe','Connexion','Trop ','Tailscale','Port ','Adresse','Réponse')) else 'La connexion n’a pas pu être validée. Vérifie l’adresse, les droits et les identifiants.'
    return self.send(400,{'error':'connection_failed','message':message})
   except Exception:return self.send(400,{'error':'connection_failed','message':'La connexion n’a pas pu être validée. Vérifie l’adresse, les droits et les identifiants. Aucune modification réseau effectuée.'})
 

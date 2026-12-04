@@ -55,14 +55,19 @@ def main():
    status,initial=request();assert status==200 and initial['connections']==[] and not initial['completed']
    status,test=request('/api/v1/setup/test',{'kind':'home-assistant','name':'Maison fictive','address':address,'secret':SECRET,'remember':True,'approved':True,'hostName':'Serveur fictif','hostScope':'home'});assert status==200,test
    status,enabled=request('/api/v1/setup/enable',{'testId':test['testId'],'entityIds':['light.fixture']});assert status==200,enabled
-   assert enabled['connections'][0]['status']=='ok';assert request('/api/v1/setup/finish',{})[0]==200
-   assert SECRET not in (state/'state/config.json').read_text();ciphers=list((state/'credentials').glob('*.bin'));assert len(ciphers)==1 and SECRET.encode() not in ciphers[0].read_bytes()
-   old_origin=origin;stop();origin,cookie,ui=launch();assert origin==old_origin;status,reopened=request();assert status==200,(status,reopened);assert reopened['completed'] and len(reopened['connections'])==1
+   assert enabled['connections'][0]['status']=='ok'
+   status,custom=request('/api/v1/setup/test',{'kind':'network-http-json','namespace':'nativeapi','name':'Source générique fictive','address':address+'/api/states','authMode':'bearer','secret':SECRET,'remember':True,'approved':True,'mapping':{'fields':{'id':'/entity_id','name':'/attributes/friendly_name'}}});assert status==200,custom
+   assert request('/api/v1/setup/enable',{'testId':custom['testId']})[0]==200
+   status,declared=request('/api/v1/setup/upsert',{'entity':{'type':'access','accessKind':'tunnel','name':'Accès de fournisseur libre'}});assert status==200,declared
+   assert request('/api/v1/setup/finish',{})[0]==200
+   assert SECRET not in (state/'state/config.json').read_text();ciphers=list((state/'credentials').glob('*.bin'));assert len(ciphers)==2 and all(SECRET.encode() not in file.read_bytes() for file in ciphers)
+   old_origin=origin;stop();origin,cookie,ui=launch();assert origin==old_origin;status,reopened=request();assert status==200,(status,reopened);assert reopened['completed'] and len(reopened['connections'])==2
    for _ in range(30):
-    if request()[1]['connections'][0]['status']=='ok':break
+    if all(c['status']=='ok' for c in request()[1]['connections']):break
     time.sleep(.3)
-   assert request()[1]['connections'][0]['status']=='ok','Encrypted access did not survive restart'
-   report={'nativeLaunch':True,'freshState':True,'noDefaultSources':True,'nodeIntegration':False,'authenticationRequired':True,'encryptedVault':True,'persistentAccessAfterRestart':True,'onboardingNotRepeated':True,'stableOrigin':True,'syntheticEquipmentOnly':True,'platform':sys.platform,'requestedArchitecture':args.arch,'launchMode':'direct-bundle' if args.direct else 'launch-services' if sys.platform=='darwin' else 'windows-executable'}
+   assert all(c['status']=='ok' for c in request()[1]['connections']),'Encrypted access did not survive restart'
+   assert any(e['name']=='Accès de fournisseur libre' and e['type']=='access' for e in request()[1]['elements'])
+   report={'nativeLaunch':True,'freshState':True,'noDefaultSources':True,'nodeIntegration':False,'authenticationRequired':True,'encryptedVault':True,'persistentAccessAfterRestart':True,'genericApiAfterRestart':True,'manualTopologyPreserved':True,'onboardingNotRepeated':True,'stableOrigin':True,'syntheticEquipmentOnly':True,'platform':sys.platform,'requestedArchitecture':args.arch,'launchMode':'direct-bundle' if args.direct else 'launch-services' if sys.platform=='darwin' else 'windows-executable'}
    if args.evidence:
     evidence=Path(args.evidence);evidence.mkdir(parents=True,exist_ok=True);(evidence/'native-smoke.json').write_text(json.dumps(report,indent=2)+'\n')
    print(json.dumps(report))

@@ -10,12 +10,12 @@ for name in ['desktop','server','dist','licenses','tests','script','frontend']:
  shutil.copytree(SOURCE/name,target,ignore=ignore)
 for name in ['package.json','kit.py']:
  shutil.copy2(SOURCE/name,BUILD/name)
+if (SOURCE/'package-lock.json').exists():shutil.copy2(SOURCE/'package-lock.json',BUILD/'package-lock.json')
 engine=BUILD/'engine'
 if engine.exists():shutil.rmtree(engine)
 engine.mkdir();shutil.copy2(SOURCE/'kit.py',engine/'kit.py')
 for name in ['server','dist']:shutil.copytree(SOURCE/name,engine/name,ignore=ignore)
 if not (BUILD/'node_modules/electron').exists() or json.loads((BUILD/'node_modules/electron/package.json').read_text())['version']!='45.6.1':
- if (SOURCE/'package-lock.json').exists():shutil.copy2(SOURCE/'package-lock.json',BUILD/'package-lock.json')
  subprocess.run([shutil.which('npm') or 'npm','ci' if (BUILD/'package-lock.json').exists() else 'install','--no-audit','--no-fund'],cwd=BUILD,check=True)
 shutil.copy2(BUILD/'package-lock.json',SOURCE/'package-lock.json')
 if (BUILD/'runtime-manifest.json').exists():shutil.copy2(BUILD/'runtime-manifest.json',SOURCE/'runtime-manifest.json')

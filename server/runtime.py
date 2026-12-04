@@ -65,6 +65,10 @@ class Monitor:
    def one(source,references):
     try:
      if source.get('type')=='network-json':return source,{},document(private_json(source['path']),source,self.c['profile'],references),None
+     if source.get('type') in ['network-http-json','local-neighbors']:
+      from universal import http_document,neighbors_document
+      doc=http_document(source,self.c['profile'],self.sources.credential(source) if source.get('tokenFile') else None) if source['type']=='network-http-json' else neighbors_document(source,self.c['profile'])
+      return {**source,'serviceIds':[e['id'] for e in doc['entities'] if e['type']=='service']},{},doc,None
      if source.get('type')=='service-inventory':return source,{},document(inventory_document(source,self.state,self.c['profile'],references),source,self.c['profile'],references),None
      if source.get('type') not in ['json-file','tailscale','plex','home-assistant','host-interface','router-zyxel']:return source,{},None,'missing_connector'
      values=self.sources.collect(source)
