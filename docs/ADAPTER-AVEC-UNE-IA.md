@@ -1,5 +1,7 @@
 # Adapter Réseau maison avec votre IA
 
+**Français** · [English](ADAPT-WITH-AI.en.md)
+
 Le code de l’application est libre, sous licence MIT. Vous pouvez le modifier, ajouter des connecteurs et compiler votre variante. Le DMG et l’installateur ne verrouillent pas le projet contre son utilisateur. Le moteur local exige une session authentifiée pour protéger vos données ; cela ne constitue pas une restriction sur la modification du code.
 
 ## Commencer sans développement

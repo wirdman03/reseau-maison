@@ -1,5 +1,7 @@
 # Réseau maison Local
 
+**Français** · [English](README.en.md)
+
 [![Tests et téléchargements](https://github.com/wirdman03/reseau-maison/actions/workflows/desktop.yml/badge.svg)](https://github.com/wirdman03/reseau-maison/actions/workflows/desktop.yml)
 
 [Télécharger la dernière bêta](https://github.com/wirdman03/reseau-maison/releases) · [Toutes les versions](https://github.com/wirdman03/reseau-maison/releases) · [Rapport de la recette locale](verification/UNIVERSAL-1.1.md)
