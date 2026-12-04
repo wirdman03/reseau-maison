@@ -1,6 +1,10 @@
 """Bundled desktop entrypoint. Loopback only, native pipe authentication."""
 from pathlib import Path
 import os,sys
+if '--testing' in sys.argv:
+ import faulthandler
+ faulthandler.dump_traceback_later(15,repeat=True)
+ sys.stdout.write('{"type":"startup","step":"python-entrypoint"}\n');sys.stdout.flush()
 sys.path.insert(0,str(Path(__file__).resolve().parent));sys.path.insert(0,str(Path(__file__).resolve().parent.parent))
 import argparse,json,secrets,threading,time,copy,hmac
 from http.cookies import SimpleCookie
@@ -9,6 +13,8 @@ from runtime import Handler,make_server,atomic
 from kit import initialize
 from connections import Connections
 from vault import PipeVault
+if '--testing' in sys.argv:
+ sys.stdout.write('{"type":"startup","step":"python-imports-ready"}\n');sys.stdout.flush()
 
 class GuidedHandler(Handler):
  def send(self,status,body=b'',kind='application/json',headers=None):
@@ -70,6 +76,7 @@ def main():
   from windows_vault import WindowsVault
   secret_store=WindowsVault(Path(args.state).parent/'credentials')
  root=Path(__file__).resolve().parent.parent;server=make_app(args.state,root/'dist',secret_store,args.testing)
+ if args.testing:faulthandler.cancel_dump_traceback_later()
  vault.emit({'type':'ready','origin':'http://127.0.0.1:'+str(server.server_port),'nativeKey':server.native_key})
  stop=threading.Event()
  def monitor():

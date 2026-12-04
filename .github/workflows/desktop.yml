@@ -67,6 +67,7 @@ jobs:
           cd "$RESEAU_BUILD_ROOT"
           npm test
           npm run dist:mac
+          python3 -c 'import os,subprocess;from pathlib import Path;p=Path(os.environ["RESEAU_BUILD_ROOT"])/"release/mac-universal/Reseau maison Local.app/Contents/Resources/runtime/mac/Python.framework/Versions/3.15/bin/python3.15";subprocess.run([str(p),"-I","-B","-c","import ssl,ctypes,socket;print(\"PACKAGED_PYTHON_OK\",socket.getfqdn(\"127.0.0.1\"),flush=True)"],check=True,timeout=30)'
       - name: Native macOS fresh state and encrypted persistence
         shell: bash
         run: python3 tests/desktop_smoke.py "$RESEAU_BUILD_ROOT/release/mac-universal/Reseau maison Local.app" --direct --evidence verification/mac-ci

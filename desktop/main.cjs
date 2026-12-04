@@ -41,14 +41,15 @@ async function start(){
  let stderr='';child.stderr.on('data',d=>{stderr=(stderr+d.toString()).slice(-1000)});
  const lines=readline.createInterface({input:child.stdout});
  lines.on('line',line=>{if(line.length>100000)return;let message;try{message=JSON.parse(line)}catch{return}
-  if(message.type==='vault'){
+  if(qa&&message.type==='startup'&&['python-entrypoint','python-imports-ready'].includes(message.step)){trace(message.step)}
+  else if(message.type==='vault'){
    vault(message).then(result=>{if(!child.killed)child.stdin.write(JSON.stringify({type:'vault-result',id:message.id,ok:true,value:result})+'\n')}).catch(()=>{if(!child.killed)child.stdin.write(JSON.stringify({type:'vault-result',id:message.id,ok:false})+'\n')});
   }else if(message.type==='ready'&&!ready){
    try{const u=new URL(message.origin);if(u.protocol!=='http:'||u.hostname!=='127.0.0.1'||!u.port||typeof message.nativeKey!=='string'||message.nativeKey.length<40)throw Error();origin=message.origin;nativeKey=message.nativeKey;ready=true;trace('engine-ready');createWindow(state)}catch{fail()}
   }
  });
  child.on('error',error=>{trace('backend-spawn-error:'+error.code);fail()});child.on('exit',(code,signal)=>{trace('backend-exit:'+code+':'+signal);if(!closing)fail()});
- setTimeout(()=>{if(!ready&&!closing)fail()},20000).unref();
+ setTimeout(()=>{if(!ready&&!closing){if(qa)trace('startup-diagnostic:'+stderr);fail()}},20000).unref();
 }
 function fail(){if(closing)return;closing=true;if(qa)trace('backend-start-failed');else dialog.showErrorBox('Réseau maison Local','Le moteur local ne peut pas démarrer. Réouvre l’application. Tes données restent conservées ; aucun autre service n’a été modifié.');app.quit()}
 function createWindow(state){
