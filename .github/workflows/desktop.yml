@@ -69,7 +69,7 @@ jobs:
           npm run dist:mac
       - name: Native macOS fresh state and encrypted persistence
         shell: bash
-        run: python3 tests/desktop_smoke.py "$RESEAU_BUILD_ROOT/release/mac-universal/Reseau maison Local.app" --evidence verification/mac-ci
+        run: python3 tests/desktop_smoke.py "$RESEAU_BUILD_ROOT/release/mac-universal/Reseau maison Local.app" --direct --evidence verification/mac-ci
       - name: Stage verified macOS downloads
         shell: bash
         run: |

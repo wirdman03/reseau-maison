@@ -8,8 +8,13 @@ import argparse,json,os,signal,subprocess,sys,time
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from test_guided import Fixture,SECRET
 def main():
- p=argparse.ArgumentParser();p.add_argument('application');p.add_argument('--evidence');p.add_argument('--arch',choices=['arm64','x86_64']);args=p.parse_args();application=Path(args.application).resolve()
- fixture=ThreadingHTTPServer(('127.0.0.1',0),Fixture);Thread(target=fixture.serve_forever,daemon=True).start();address='http://127.0.0.1:'+str(fixture.server_port)
+ p=argparse.ArgumentParser();p.add_argument('application');p.add_argument('--evidence');p.add_argument('--arch',choices=['arm64','x86_64']);p.add_argument('--direct',action='store_true',help='CI diagnostic: launch the packaged bundle executable directly');args=p.parse_args();application=Path(args.application).resolve()
+ class Equipment(Fixture):
+  reads=[]
+  def do_GET(self):
+   if self.path=='/api/states':self.reads.append(self.headers.get('Authorization')=='Bearer '+SECRET)
+   super().do_GET()
+ fixture=ThreadingHTTPServer(('127.0.0.1',0),Equipment);Thread(target=fixture.serve_forever,daemon=True).start();address='http://127.0.0.1:'+str(fixture.server_port)
  with TemporaryDirectory(prefix='reseau-native-smoke-') as directory:
   state=Path(directory);running=None;ready=None
   def stop():
@@ -32,7 +37,8 @@ def main():
   def launch():
    nonlocal running,ready
    for name in ['ready.json','ui.json']:(state/name).unlink(missing_ok=True)
-   if sys.platform=='darwin':subprocess.run(['/usr/bin/open',*(['--arch',args.arch] if args.arch else []),'-n',str(application),'--args','--qa-state',str(state)],check=True)
+   if sys.platform=='darwin' and args.direct:running=subprocess.Popen([str(application/'Contents/MacOS/Reseau maison Local'),'--qa-state',str(state)],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+   elif sys.platform=='darwin':subprocess.run(['/usr/bin/open',*(['--arch',args.arch] if args.arch else []),'-n',str(application),'--args','--qa-state',str(state)],check=True)
    else:running=subprocess.Popen([str(application),'--qa-state',str(state)],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
    for _ in range(450):
     if (state/'ready.json').exists() and (state/'ui.json').exists():break
@@ -56,9 +62,14 @@ def main():
     if request()[1]['connections'][0]['status']=='ok':break
     time.sleep(.3)
    assert request()[1]['connections'][0]['status']=='ok','Encrypted access did not survive restart'
-   report={'nativeLaunch':True,'freshState':True,'noDefaultSources':True,'nodeIntegration':False,'authenticationRequired':True,'encryptedVault':True,'persistentAccessAfterRestart':True,'onboardingNotRepeated':True,'stableOrigin':True,'syntheticEquipmentOnly':True,'platform':sys.platform,'requestedArchitecture':args.arch}
+   report={'nativeLaunch':True,'freshState':True,'noDefaultSources':True,'nodeIntegration':False,'authenticationRequired':True,'encryptedVault':True,'persistentAccessAfterRestart':True,'onboardingNotRepeated':True,'stableOrigin':True,'syntheticEquipmentOnly':True,'platform':sys.platform,'requestedArchitecture':args.arch,'launchMode':'direct-bundle' if args.direct else 'launch-services' if sys.platform=='darwin' else 'windows-executable'}
    if args.evidence:
     evidence=Path(args.evidence);evidence.mkdir(parents=True,exist_ok=True);(evidence/'native-smoke.json').write_text(json.dumps(report,indent=2)+'\n')
    print(json.dumps(report))
+  except Exception as problem:
+   diagnostic={'platform':sys.platform,'errorType':type(problem).__name__,'launchTrace':(state/'launch.log').read_text()[-2000:] if (state/'launch.log').exists() else None,'readyPresent':(state/'ready.json').exists(),'uiPresent':(state/'ui.json').exists(),'fixtureAuthorizedReads':sum(Equipment.reads),'fixtureDeniedReads':len(Equipment.reads)-sum(Equipment.reads),'credentialFiles':len(list((state/'credentials').glob('*.bin')))}
+   if args.evidence:
+    evidence=Path(args.evidence);evidence.mkdir(parents=True,exist_ok=True);(evidence/'failure-summary.json').write_text(json.dumps(diagnostic,indent=2)+'\n')
+   print(json.dumps(diagnostic),flush=True);raise
   finally:stop();fixture.shutdown();fixture.server_close()
 if __name__=='__main__':main()

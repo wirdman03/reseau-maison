@@ -6,6 +6,7 @@ const qa=value('--qa-state');
 if(qa&&!path.isAbsolute(qa))throw Error('Absolute QA state required');
 const trace=step=>{if(qa){fs.mkdirSync(qa,{recursive:true,mode:0o700});fs.appendFileSync(path.join(qa,'launch.log'),step+'\n',{mode:0o600})}};
 trace('entrypoint');
+if(qa)app.disableHardwareAcceleration();
 app.setName(qa?'ReseauMaisonTest-'+require('node:crypto').createHash('sha256').update(qa).digest('hex').slice(0,12):'Réseau maison Local');app.setPath('userData',qa||path.join(app.getPath('appData'),'ReseauMaisonLocal'));
 trace('user-data-set');
 const locked=app.requestSingleInstanceLock();if(!locked){app.quit();}else{
@@ -16,7 +17,7 @@ const safeExternal=url=>{try{const u=new URL(url);return ['https:','http:'].incl
 const openLocal=async()=>{if(win&&!win.isDestroyed()&&origin){await win.webContents.session.clearStorageData({origin,storages:['serviceworkers','cachestorage']});await win.loadURL(origin+'/desktop-start')}};
 async function vault(request){
  if(!/^[a-f0-9]{32}$/.test(request.id)||!/^vault:[a-f0-9]{32}$/.test(request.key)||!['get','set','delete'].includes(request.op))throw Error('Invalid vault operation');
- if(!['darwin','win32'].includes(process.platform))throw Error('Secure vault unsupported on this platform');
+ if(process.platform!=='darwin')throw Error('The embedded engine owns the Windows DPAPI vault');
  const dir=path.join(app.getPath('userData'),'credentials');await fsp.mkdir(dir,{recursive:true,mode:0o700});const file=path.join(dir,request.key.slice(6)+'.bin');
  if(request.op==='delete'){await fsp.rm(file,{force:true});return null}
  if(!await safeStorage.isAsyncEncryptionAvailable())throw Error('OS credential store unavailable');
@@ -43,15 +44,16 @@ async function start(){
   if(message.type==='vault'){
    vault(message).then(result=>{if(!child.killed)child.stdin.write(JSON.stringify({type:'vault-result',id:message.id,ok:true,value:result})+'\n')}).catch(()=>{if(!child.killed)child.stdin.write(JSON.stringify({type:'vault-result',id:message.id,ok:false})+'\n')});
   }else if(message.type==='ready'&&!ready){
-   try{const u=new URL(message.origin);if(u.protocol!=='http:'||u.hostname!=='127.0.0.1'||!u.port||typeof message.nativeKey!=='string'||message.nativeKey.length<40)throw Error();origin=message.origin;nativeKey=message.nativeKey;ready=true;createWindow(state)}catch{fail()}
+   try{const u=new URL(message.origin);if(u.protocol!=='http:'||u.hostname!=='127.0.0.1'||!u.port||typeof message.nativeKey!=='string'||message.nativeKey.length<40)throw Error();origin=message.origin;nativeKey=message.nativeKey;ready=true;trace('engine-ready');createWindow(state)}catch{fail()}
   }
  });
- child.on('error',fail);child.on('exit',()=>{if(!closing)fail()});
+ child.on('error',error=>{trace('backend-spawn-error:'+error.code);fail()});child.on('exit',(code,signal)=>{trace('backend-exit:'+code+':'+signal);if(!closing)fail()});
  setTimeout(()=>{if(!ready&&!closing)fail()},20000).unref();
 }
 function fail(){if(closing)return;closing=true;if(qa)trace('backend-start-failed');else dialog.showErrorBox('Réseau maison Local','Le moteur local ne peut pas démarrer. Réouvre l’application. Tes données restent conservées ; aucun autre service n’a été modifié.');app.quit()}
 function createWindow(state){
  win=new BrowserWindow({width:1320,height:880,minWidth:420,minHeight:600,title:'Réseau maison Local',backgroundColor:'#f4f6f5',show:false,webPreferences:{preload:path.join(__dirname,'preload.cjs'),contextIsolation:true,nodeIntegration:false,sandbox:true,webSecurity:true,webviewTag:false,devTools:!!qa}});
+ trace('window-created');
  win.webContents.session.webRequest.onBeforeSendHeaders({urls:[origin+'/desktop-start']},(details,callback)=>{const headers={...details.requestHeaders};if(details.webContentsId===win.webContents.id)headers['X-Desktop-Access']=nativeKey;callback({requestHeaders:headers})});
  win.webContents.session.setPermissionRequestHandler((_web,_permission,callback)=>callback(false));
  win.webContents.setWindowOpenHandler(({url})=>{if(safeExternal(url))void shell.openExternal(url);return{action:'deny'}});
@@ -60,6 +62,7 @@ function createWindow(state){
  win.once('ready-to-show',()=>win.show());win.on('closed',()=>{win=null;app.quit()});
  win.webContents.on('did-finish-load',async()=>{
   if(!qa||!win?.webContents.getURL().startsWith(origin+'/'))return;
+  trace('document-loaded');
   const cookies=await win.webContents.session.cookies.get({url:origin});
   const storage={cookies:cookies.map(c=>({name:c.name,value:c.value,domain:c.domain,path:c.path,expires:c.expirationDate||-1,httpOnly:c.httpOnly,secure:c.secure,sameSite:'Strict'})),origins:[]};
   await fsp.writeFile(path.join(qa,'browser-state.json'),JSON.stringify(storage),{mode:0o600});await fsp.writeFile(path.join(qa,'ready.json'),JSON.stringify({origin,pid:process.pid,backendPid:child.pid,state}),{mode:0o600});

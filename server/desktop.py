@@ -65,7 +65,11 @@ def make_app(state,dist,vault,testing=False):
 
 def main():
  p=argparse.ArgumentParser();p.add_argument('--state',required=True);p.add_argument('--testing',action='store_true');args=p.parse_args()
- vault=PipeVault();root=Path(__file__).resolve().parent.parent;server=make_app(args.state,root/'dist',vault,args.testing)
+ vault=PipeVault();secret_store=vault
+ if sys.platform=='win32':
+  from windows_vault import WindowsVault
+  secret_store=WindowsVault(Path(args.state).parent/'credentials')
+ root=Path(__file__).resolve().parent.parent;server=make_app(args.state,root/'dist',secret_store,args.testing)
  vault.emit({'type':'ready','origin':'http://127.0.0.1:'+str(server.server_port),'nativeKey':server.native_key})
  stop=threading.Event()
  def monitor():
