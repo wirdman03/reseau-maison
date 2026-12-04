@@ -6,6 +6,8 @@ Recette du 4 décembre 2026. Données, comptes et clés exclusivement fictifs. A
 
 La [bêta publique](https://github.com/wirdman03/reseau-maison/releases/tag/v1.0.0-beta.1) a été produite depuis le commit `7bb82b1e333ae93299c32008e41e696194e2361a`. Les jobs Windows, macOS Intel 15 et publication du [workflow 47378055938](https://github.com/wirdman03/reseau-maison/actions/runs/47378055938) ont réussi. Ils contrôlent le lancement du vrai paquet sur un profil vierge, l’accès authentifié, les accès mémorisés chiffrés et leur reprise après fermeture. Les reçus JSON et les sommes SHA-256 accompagnent les téléchargements.
 
+Le DMG téléchargé depuis la release a aussi été monté en lecture seule et ouvert normalement par macOS sur Apple Silicon : profil vierge, authentification locale, accès chiffré puis réouverture ont réussi. Voir [le reçu Apple Silicon](public-dmg-arm64.json) et [les empreintes des sept fichiers publics contrôlés](publication.json). L’archive source correspond exactement aux 167 fichiers du commit de release.
+
 Le coffre Windows utilise DPAPI directement, sans dépendre de la clé du profil Chromium. Ses trois tests spécifiques passent sur Windows, dont une lecture dans un nouveau processus et le refus d’un fichier chiffré modifié ou associé à une autre référence. Les 28 tests Node incluent les scénarios Python exécutés avec le moteur distribué.
 
 **macOS 26 reste à qualifier.** Sur le runner Apple Silicon GitHub macOS 26.7.2, le moteur Python du paquet n’a pas démarré dans le délai imparti. Cet essai n’est pas déclaré réussi ; la cause précise n’est pas encore établie. Le contrôle Mac publié utilise macOS 15 Intel, complété par la recette locale Apple Silicon ci-dessous. Ne pas extrapoler ces résultats à toutes les versions de macOS.

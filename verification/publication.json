@@ -1,0 +1,63 @@
+{
+  "version": "1.0.0-beta.1",
+  "date": "2026-12-04",
+  "repository": "https://github.com/wirdman03/reseau-maison",
+  "release": "https://github.com/wirdman03/reseau-maison/releases/tag/v1.0.0-beta.1",
+  "sourceCommit": "7bb82b1e333ae93299c32008e41e696194e2361a",
+  "workflow": "https://github.com/wirdman03/reseau-maison/actions/runs/47378055938",
+  "ciWindows": "passed",
+  "ciMacOS15Intel": "passed",
+  "publicDMGAppleSiliconMacOS15": "passed via LaunchServices with fresh state and encrypted persistence",
+  "macOS26": "unqualified; packaged engine timed out on GitHub runner 26.7.2",
+  "publicAssetChecksumsVerified": true,
+  "publicSourceMatchesCommit": true,
+  "sourceFileCount": 167,
+  "windowsZipCRCVerified": true,
+  "distributionCertificates": false,
+  "notarized": false,
+  "syntheticEquipmentOnly": true,
+  "assets": [
+    {
+      "name": "Reseau-maison-Local-1.0.0-beta.1-mac-universal.dmg",
+      "bytes": 279657189,
+      "sha256": "16fa96d9ee5b0bcfad8f5bff4466996a8fc922ac21767d7f64af15dbea19136d",
+      "url": "https://github.com/wirdman03/reseau-maison/releases/download/v1.0.0-beta.1/Reseau-maison-Local-1.0.0-beta.1-mac-universal.dmg"
+    },
+    {
+      "name": "Reseau-maison-Local-1.0.0-beta.1-sources.zip",
+      "bytes": 1669071,
+      "sha256": "63dd1f0ce401c126c2585abc8124404a1c68bdaf99ba4dafea26eb014dd28e00",
+      "url": "https://github.com/wirdman03/reseau-maison/releases/download/v1.0.0-beta.1/Reseau-maison-Local-1.0.0-beta.1-sources.zip"
+    },
+    {
+      "name": "Reseau-maison-Local-1.0.0-beta.1-win-x64.exe",
+      "bytes": 133622781,
+      "sha256": "275daf4e13fe0b988f68562d98718b056f0722c6f0b918f00aeb2e4e1a116fa8",
+      "url": "https://github.com/wirdman03/reseau-maison/releases/download/v1.0.0-beta.1/Reseau-maison-Local-1.0.0-beta.1-win-x64.exe"
+    },
+    {
+      "name": "Reseau-maison-Local-1.0.0-beta.1-win-x64.zip",
+      "bytes": 167689130,
+      "sha256": "c504f30088d71df9eeabd7ed125ab2f7745cb8df92b5b5207ad0fad60eef1208",
+      "url": "https://github.com/wirdman03/reseau-maison/releases/download/v1.0.0-beta.1/Reseau-maison-Local-1.0.0-beta.1-win-x64.zip"
+    },
+    {
+      "name": "SHA256SUMS.txt",
+      "bytes": 632,
+      "sha256": "f02893713115823d0e364cac3f446d513c8e4c1a17efb40242717039edc12a4b",
+      "url": "https://github.com/wirdman03/reseau-maison/releases/download/v1.0.0-beta.1/SHA256SUMS.txt"
+    },
+    {
+      "name": "verification-macos.json",
+      "bytes": 386,
+      "sha256": "b7b726e2dfb7c90d4aa5e55a9a632824a529ce8b762d29cdd830f3b9e7d9543b",
+      "url": "https://github.com/wirdman03/reseau-maison/releases/download/v1.0.0-beta.1/verification-macos.json"
+    },
+    {
+      "name": "verification-windows.json",
+      "bytes": 405,
+      "sha256": "4cfd8123994b74f6094aa3855dad7e546e1b024a5de5f38b5cd376c03d55cb03",
+      "url": "https://github.com/wirdman03/reseau-maison/releases/download/v1.0.0-beta.1/verification-windows.json"
+    }
+  ]
+}
