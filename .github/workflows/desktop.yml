@@ -46,7 +46,9 @@ jobs:
           compression-level: 0
           if-no-files-found: error
   macos:
-    runs-on: macos-latest
+    # Native Intel coverage complements the local Apple Silicon/Rosetta recipe.
+    # Pin the OS instead of silently changing it with macos-latest.
+    runs-on: macos-15-intel
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
