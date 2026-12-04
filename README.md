@@ -24,6 +24,26 @@ L’accueil propose les vues à activer, une identification locale facultative, 
 
 ![Accueil sans données personnelles](docs/accueil.png)
 
+## En images
+
+Captures de la bêta 1.1 sur des données entièrement fictives : aucun appareil, compte ou relevé du réseau personnel de référence. Les noms et mesures servent uniquement à illustrer les vues. Cliquez sur une image pour l’ouvrir en grand.
+
+**Vue d’ensemble** — appareils présents, services et mesures disponibles.
+
+![Vue d’ensemble · données fictives](docs/screenshots/vue-ensemble-1.1.png)
+
+**Arborescence automatique, thème sombre gris** — réseau local, hébergement extérieur, accès et services sous leurs hôtes. Le plan personnel reste indépendant.
+
+![Arborescence automatique en thème gris · données fictives](docs/screenshots/carte-automatique-1.1.png)
+
+**Carte domotique** — pièces, groupes dépliables, états et puissance lorsqu’une source la fournit.
+
+![Carte domotique dépliée · données fictives](docs/screenshots/domotique-1.1.png)
+
+**État des services** — hôte, résultat du contrôle et activité observée, avec la distinction entre une réponse TCP et une réponse applicative.
+
+![État des services · données fictives](docs/screenshots/services-1.1.png)
+
 ## Utilisable avec tout fournisseur
 
 Le plan accepte toute marque de box, tout hébergeur, VPN, tunnel ou relais. **Ajouter un élément** permet de déclarer et modifier les lieux, box, réseaux, serveurs, applications et appareils. Les lumières, prises et capteurs déclarés apparaissent aussi en domotique avec des noms de systèmes libres. Aucun connecteur particulier ne conditionne l’utilisation du plan.

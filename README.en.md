@@ -26,6 +26,26 @@ Onboarding lets you choose views, optionally identify the local computer, then c
 
 ![Onboarding with synthetic data; interface in French](docs/accueil.png)
 
+## Screenshots
+
+Beta 1.1 screenshots using entirely synthetic data: no devices, accounts or observations from the reference personal network. Names and measurements only illustrate the views. Click an image to view it at full size. The application interface is currently in French.
+
+**Overview** — present devices, services and available measurements.
+
+![Overview with synthetic data](docs/screenshots/vue-ensemble-1.1.png)
+
+**Automatic topology, gray dark theme** — local network, external hosting, access paths and services under their hosts. Personal layout remains separate.
+
+![Automatic topology in the gray theme, with synthetic data](docs/screenshots/carte-automatique-1.1.png)
+
+**Home automation map** — rooms, expandable groups, states and power readings when provided by a source.
+
+![Expanded home automation map with synthetic data](docs/screenshots/domotique-1.1.png)
+
+**Service status** — host, health check result and observed activity, distinguishing a TCP response from an application response.
+
+![Service status with synthetic data](docs/screenshots/services-1.1.png)
+
 ## Use it with any provider
 
 The map supports any router brand, hosting provider, VPN, tunnel or relay. **Ajouter un élément** (Add an item) lets you declare and edit sites, routers, networks, servers, applications and devices. Declared lights, outlets and sensors also appear on the home automation map, with your own system names. No particular connector is required to use the map.
@@ -58,8 +78,6 @@ Generic readers complement the specialized connectors: HTTP(S), TCP, DNS, the Ma
 You choose the **actual host server** and its location. A remote service stays outside the home. Missing links, traffic measurements and unidentified owners stay explicitly unknown. Consent alone cannot create a reader for an undocumented router protocol.
 
 The three maps, device/service views, light/dark/gray themes, full-screen display and personal/automatic layouts are retained from the original kit. New services from an authorized inventory are placed under their known host. Automatic layout does not overwrite personal positions.
-
-![Overview with synthetic data; interface in French](docs/vue-ensemble.png)
 
 ## Data and credentials
 
