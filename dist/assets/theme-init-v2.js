@@ -1,0 +1,2 @@
+// Runs before first paint; no network or private telemetry.
+(()=>{let choice='system';try{const saved=localStorage.getItem('reseau-maison.theme');if(['system','light','dark','dark-gray'].includes(saved))choice=saved;}catch{}const dark=choice==='dark'||choice==='dark-gray'||choice==='system'&&matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.dataset.theme=dark?'dark':'light';document.documentElement.dataset.darkPalette=choice==='dark-gray'?'gray':'original';document.documentElement.style.colorScheme=dark?'dark':'light';})();

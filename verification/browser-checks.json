@@ -1,0 +1,12 @@
+{
+  "guidedConsentAndTestBeforeEnable": true,
+  "genericBoxExplicitlyLimited": true,
+  "httpServiceUnderSelectedHost": true,
+  "keyboardEditAndReload": true,
+  "personalGeometryRetainedAcrossAutomaticView": true,
+  "fullscreenMode": "expanded fallback exercised; Escape restores view",
+  "greyTheme": true,
+  "browserConsoleErrors": 0,
+  "nativeAppHidesInstallButton": true,
+  "syntheticEquipmentOnly": true
+}

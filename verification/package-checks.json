@@ -1,0 +1,9 @@
+{
+  "macEngineMatchesSource": true,
+  "windowsEngineMatchesSource": true,
+  "windowsZipCRC": true,
+  "windowsExecutablePresent": true,
+  "embeddedPythonPresent": true,
+  "noPersonalStatePackaged": true,
+  "windowsExecution": "NOT_TESTED_ON_WINDOWS"
+}

@@ -1,0 +1,109 @@
+name: Desktop installation checks and release
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish a new prerelease after successful checks
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.15.2'
+      - name: Build and test embedded Windows runtime
+        shell: pwsh
+        run: |
+          $env:RESEAU_BUILD_ROOT = Join-Path $env:RUNNER_TEMP 'reseau-build'
+          "RESEAU_BUILD_ROOT=$env:RESEAU_BUILD_ROOT" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          ./script/build_windows.ps1
+      - name: Native Windows fresh state and encrypted persistence
+        shell: pwsh
+        run: python ./tests/desktop_smoke.py "$env:RESEAU_BUILD_ROOT/release/win-unpacked/Reseau maison Local.exe" --evidence ./verification/windows
+      - name: Stage verified Windows downloads
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force public-artifacts | Out-Null
+          Copy-Item "$env:RESEAU_BUILD_ROOT/release/*.exe" public-artifacts/
+          Copy-Item "$env:RESEAU_BUILD_ROOT/release/*.zip" public-artifacts/
+          Copy-Item verification/windows/native-smoke.json public-artifacts/verification-windows.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-downloads
+          path: public-artifacts/*
+          compression-level: 0
+          if-no-files-found: error
+  macos:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.15.2'
+      - name: Build and test embedded macOS runtime
+        shell: bash
+        run: |
+          export RESEAU_BUILD_ROOT="$RUNNER_TEMP/reseau-build"
+          echo "RESEAU_BUILD_ROOT=$RESEAU_BUILD_ROOT" >> "$GITHUB_ENV"
+          python3 build.py
+          python3 script/prepare_runtime.py --platform mac
+          python3 script/prepare_build.py
+          cd "$RESEAU_BUILD_ROOT"
+          npm test
+          npm run dist:mac
+      - name: Native macOS fresh state and encrypted persistence
+        shell: bash
+        run: python3 tests/desktop_smoke.py "$RESEAU_BUILD_ROOT/release/mac-universal/Reseau maison Local.app" --evidence verification/mac-ci
+      - name: Stage verified macOS downloads
+        shell: bash
+        run: |
+          mkdir -p public-artifacts
+          cp "$RESEAU_BUILD_ROOT"/release/*.dmg public-artifacts/
+          cp verification/mac-ci/native-smoke.json public-artifacts/verification-macos.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macos-downloads
+          path: public-artifacts/*
+          compression-level: 0
+          if-no-files-found: error
+  publish:
+    needs: [windows, macos]
+    if: github.event_name == 'workflow_dispatch' && inputs.publish || github.event_name == 'push' && contains(github.event.head_commit.message, '[publish release]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: '*-downloads'
+          merge-multiple: true
+          path: release-assets
+      - name: Assemble source archive and checksums
+        shell: bash
+        run: python3 script/prepare_release.py
+      - name: Publish the verified beta
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          gh release create "v$VERSION" release-assets/* --target "$GITHUB_SHA" --title "Réseau maison Local $VERSION" --notes-file docs/RELEASE_NOTES.md --prerelease

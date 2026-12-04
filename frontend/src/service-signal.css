@@ -1,0 +1,11 @@
+@keyframes service-led-pulse{0%,100%{opacity:1;box-shadow:0 0 5px 2px #ef3849aa,0 0 12px #ef38496b}50%{opacity:.48;box-shadow:0 0 2px #ef384955}}
+.service-signal{display:flex!important;align-items:center;justify-content:center;gap:7px;margin:8px 0 0!important;padding:5px 7px;border-radius:6px;font-size:11px!important;line-height:1.4!important;font-weight:650;color:#68786e!important;background:#f3f5f4}
+.service-signal i,.service-alarm-led{display:inline-block;width:10px;height:10px;border-radius:50%;flex:none;background:#8c9992;border:1px solid #ffffff9c}
+.service-signal.is-down{background:#fff0f1;color:#a61d30!important}.service-signal.is-down i,.service-alarm-led,.health-state.down i{background:#ef3849;animation:service-led-pulse 1.8s ease-in-out infinite}
+.service-signal.is-unknown{color:#926222!important;background:#fff7e9}.service-signal.is-unknown i{background:#c68a32}
+.map-node[data-service-health=down]{border-color:#dd3249!important;box-shadow:0 0 0 2px #dd324938,0 0 18px #dd32492b;opacity:1!important}
+.service-alarm-summary{display:flex;align-items:center;gap:14px;padding:14px 18px;margin:0 0 18px;border:1px solid #efb8c0;border-left:4px solid #dd3249;background:#fff5f5;border-radius:10px;color:#982637}
+.service-alarm-summary>span{min-width:0;flex:1}.service-alarm-summary strong{display:block;font-size:14px;line-height:1.5}.service-alarm-summary small{display:block;font-size:12px;margin-top:3px;color:#94646c}.service-alarm-summary a{padding:8px 0;font-size:12px;flex:none;text-decoration:underline;text-underline-offset:3px}.service-alarm-led{width:12px;height:12px}
+.health-service-row[data-service-health=down] td{background:#fff7f7}.health-service-row[data-service-health=down] td:first-child{box-shadow:inset 3px 0 #dd3249}
+@media(max-width:700px){.service-alarm-summary{flex-wrap:wrap;gap:9px;padding:12px}.service-alarm-summary>span{flex-basis:calc(100% - 24px)}.service-alarm-summary a{margin-left:21px}.service-signal{font-size:10px!important}}
+@media(prefers-reduced-motion:reduce){.service-signal.is-down i,.service-alarm-led,.health-state.down i{animation:none;box-shadow:0 0 5px #ef3849aa}}

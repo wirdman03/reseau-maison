@@ -1,0 +1,14 @@
+{
+  "id": "demo",
+  "type": "network-json",
+  "provider": "Technologie fictive",
+  "enabled": false,
+  "approved": false,
+  "path": "sources/reseau.json",
+  "entityIds": [],
+  "serviceIds": [
+    "cinema",
+    "docs",
+    "forge"
+  ]
+}

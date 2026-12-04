@@ -1,0 +1,3 @@
+import {profile} from './portable-profile.js';
+const defaultSystems=[{id:'diy',name:'DIY · Raspberry Pi',color:'#7041C4'},{id:'google',name:'Google Cast',color:'#E55757'},{id:'homeassistant',name:'Home Assistant',color:'#268FE2'},{id:'alexa',name:'Amazon Alexa',color:'#00A6C7'},{id:'smartthings',name:'Samsung SmartThings',color:'#148C91'},{id:'tapo',name:'Tapo · TP-Link',color:'#3F9560'},{id:'unclassified',name:'Système à préciser',color:'#87948E'},{id:'ikea',name:'IKEA DIRIGERA',color:'#F4C542'}];
+export const automationSystems=[...(profile.systems?.length?profile.systems.filter(s=>s.id!=='unclassified'):defaultSystems.filter(s=>s.id!=='unclassified')),{id:'unclassified',name:'Système à préciser',color:'#87948E',order:90}].sort((a,b)=>(a.order??0)-(b.order??0));

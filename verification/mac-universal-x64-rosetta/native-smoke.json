@@ -1,0 +1,14 @@
+{
+  "nativeLaunch": true,
+  "freshState": true,
+  "noDefaultSources": true,
+  "nodeIntegration": false,
+  "authenticationRequired": true,
+  "encryptedVault": true,
+  "persistentAccessAfterRestart": true,
+  "onboardingNotRepeated": true,
+  "stableOrigin": true,
+  "syntheticEquipmentOnly": true,
+  "platform": "darwin",
+  "requestedArchitecture": "x86_64"
+}

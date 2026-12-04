@@ -1,0 +1,54 @@
+/* Colour is a second reading aid; names, icons and state labels remain visible. */
+html[data-theme]{--state-up:#267148;--state-up-bg:#e6f5ed;--state-down:#b83248;--state-down-bg:#ffedf0;--state-review:#886016;--state-review-bg:#fff3d8;--state-idle:#526975;--state-idle-bg:#edf2f5;--rate-receive:#226fa6;--rate-send:#157864}
+html[data-theme="dark"]{--state-up:#9be2bf;--state-up-bg:#1c3c32;--state-down:#ffb4c2;--state-down-bg:#462630;--state-review:#f1cd85;--state-review-bg:#3c321e;--state-idle:#b8c8d0;--state-idle-bg:#293940;--rate-receive:#92c9f4;--rate-send:#8cd8c0}
+.visual-accent{--visual-ink:color-mix(in srgb,var(--visual-accent) 48%,#102b32);--visual-soft:color-mix(in srgb,var(--visual-accent) 10%,var(--surface));--visual-border:color-mix(in srgb,var(--visual-accent) 35%,var(--line))}
+html[data-theme="dark"] .visual-accent{--visual-ink:color-mix(in srgb,var(--visual-accent) 65%,#f4fbff);--visual-soft:color-mix(in srgb,var(--visual-accent) 14%,var(--surface));--visual-border:color-mix(in srgb,var(--visual-accent) 48%,var(--line))}
+/* Small tinted category tiles, with an unambiguous selected edge. */
+html[data-theme] .app :is(.catalog-groups,.activity-service-picker) button.visual-accent{border-top:3px solid var(--visual-accent);background:linear-gradient(110deg,var(--visual-soft),var(--surface) 85%)}
+html[data-theme] .app :is(.catalog-groups,.activity-service-picker) button.visual-accent[aria-pressed="true"]{border-color:var(--visual-accent);box-shadow:inset 0 0 0 1px var(--visual-border);background:var(--visual-soft)}
+html[data-theme] .app .catalog-groups button.visual-accent>svg{color:var(--visual-ink);background:var(--visual-soft);width:35px;height:35px;padding:7px;border-radius:9px;flex-shrink:0}
+html[data-theme] .app .catalog-groups button.visual-accent>strong{color:var(--visual-ink)}
+/* Identity colour is confined to the rail and the icon, keeping tables calm. */
+html[data-theme] .app .visual-device-row>td:first-child{box-shadow:inset 3px 0 var(--visual-accent)}
+html[data-theme] .app .visual-device-row :is(.catalog-device-icon,.ov-device-icon){background:var(--visual-soft);color:var(--visual-ink);border:1px solid var(--visual-border);border-radius:8px}
+html[data-theme] .app .visual-device-row .ov-device-icon{width:28px;height:28px}
+html[data-theme] .app .catalog-connection{display:inline-flex;align-items:center;border-radius:5px;padding:3px 7px;background:var(--visual-soft);color:var(--visual-ink);font-weight:500}
+html[data-theme] .app .catalog-state{display:inline-flex;padding:3px 7px;border-radius:5px;background:var(--state-review-bg);color:var(--state-review)}
+html[data-theme] .app .catalog-state.online{background:var(--state-up-bg);color:var(--state-up)}
+html[data-theme] .app .catalog-state i{background:currentColor}
+html[data-theme] .app .catalog-secondary b{background:var(--state-review-bg);color:var(--state-review)}
+/* Overview tiles and tabs share the inventory's category colours. */
+html[data-theme] .app .ov-stats{background:transparent;border:0;padding:0;gap:10px}
+html[data-theme] .app .ov-stats>button{padding:13px 16px;border:1px solid var(--visual-border);border-top:3px solid var(--visual-accent);border-radius:8px;background:linear-gradient(110deg,var(--visual-soft),var(--surface));min-height:77px}
+html[data-theme] .app .ov-stats>button>span{color:var(--visual-ink)}
+html[data-theme] .app .ov-stats>button>strong{color:var(--visual-ink)}
+html[data-theme] .app .ov-tabs>button.visual-accent[aria-pressed="true"]{background:transparent;color:var(--visual-ink);border-color:var(--visual-accent)}
+html[data-theme] .app .ov-tabs>button.visual-accent>span{background:var(--visual-soft);color:var(--visual-ink)}
+.ov-service-name{display:flex;align-items:center;gap:6px}.service-color-mark{width:7px;height:17px;border-radius:3px;background:var(--visual-accent);display:inline-block;flex-shrink:0}
+html[data-theme] .app .ov-activity.is-active{color:var(--state-up);background:var(--state-up-bg);padding:3px 6px;border-radius:5px}
+html[data-theme] .app .ov-host-row>span:nth-child(even){color:var(--rate-receive)}
+html[data-theme] .app .ov-host-row>span:nth-child(odd){color:var(--rate-send)}
+/* Service identity is independent of availability and recent traffic. */
+html[data-theme] .app .visual-accent .service-icon{color:var(--visual-ink);background:var(--visual-soft);border:1px solid var(--visual-border)}
+html[data-theme] .app .health-service-row>td:first-child{box-shadow:inset 3px 0 var(--visual-accent)}
+html[data-theme] .app .activity-detail.visual-accent{border-top:3px solid var(--visual-accent)}
+html[data-theme] .app .activity-service-picker .has-activity{color:var(--state-up)}
+.activity-service-picker .has-activity:before{content:"";display:inline-block;width:6px;height:6px;background:currentColor;border-radius:50%;margin-right:6px;vertical-align:middle}
+html[data-theme] .app .health-state{display:inline-flex;align-items:center;width:fit-content;padding:4px 7px;border-radius:6px;background:var(--state-idle-bg);color:var(--state-idle);font-weight:550}
+html[data-theme] .app .health-state.up{background:var(--state-up-bg);color:var(--state-up)}
+html[data-theme] .app .health-state.down{background:var(--state-down-bg);color:var(--state-down)}
+html[data-theme] .app .health-state.unknown{background:var(--state-review-bg);color:var(--state-review)}
+html[data-theme] .app .health-state i{background:currentColor}
+html[data-theme] .app .health-count{padding:7px 12px;border-radius:7px;border:1px solid color-mix(in srgb,currentColor 22%,transparent);background:var(--state-idle-bg);color:var(--state-idle)}
+html[data-theme] .app .health-count.count-up{background:var(--state-up-bg);color:var(--state-up)}
+html[data-theme] .app .health-count.count-review{background:var(--state-review-bg);color:var(--state-review)}
+html[data-theme] .app .health-filters button[aria-pressed="true"]{color:var(--ink);border-color:var(--green)}
+html[data-theme] .app .health-filters button:nth-child(2)[aria-pressed="true"]{color:var(--state-review);border-color:var(--state-review)}
+html[data-theme] .app .service-rates{gap:12px;padding:14px 0}
+html[data-theme] .app .service-rates>span{padding:12px 14px;border-radius:7px;background:color-mix(in srgb,var(--rate-receive) 7%,var(--surface));border:1px solid color-mix(in srgb,var(--rate-receive) 20%,var(--line));color:var(--muted)}
+html[data-theme] .app .service-rates>span+span{background:color-mix(in srgb,var(--rate-send) 7%,var(--surface));border-color:color-mix(in srgb,var(--rate-send) 20%,var(--line))}
+html[data-theme] .app .service-rates>span>strong{color:var(--rate-receive)}
+html[data-theme] .app .service-rates>span+span>strong{color:var(--rate-send)}
+html[data-theme] .app .visual-person-row{border-left:3px solid var(--visual-accent);padding-left:12px;background:linear-gradient(90deg,var(--visual-soft),transparent 80%)}
+@media(max-width:700px){html[data-theme] .app .catalog-groups button.visual-accent>svg{width:29px;height:29px;padding:6px}html[data-theme] .app .health-count{padding:7px 8px}.health-compact .service-health-summary{flex-wrap:wrap;gap:8px}.service-rates{gap:8px}}
+@media(max-width:600px){html[data-theme] .app .ov-stats{gap:8px}html[data-theme] .app .ov-stats>button{padding:10px;min-height:80px}html[data-theme] .app .visual-device-row .ov-device-icon{width:24px;height:26px}.health-state{max-width:100%}.ov-service-name{gap:4px}}

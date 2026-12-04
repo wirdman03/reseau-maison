@@ -1,0 +1,1011 @@
+{
+  "profile": {
+    "timezone": "UTC",
+    "houseName": "Maison de démonstration",
+    "people": [
+      {
+        "id": "alex",
+        "name": "Alex",
+        "aliases": [
+          "compte-a"
+        ],
+        "color": "#7651B7"
+      },
+      {
+        "id": "camille",
+        "name": "Camille",
+        "aliases": [
+          "compte-c"
+        ],
+        "color": "#E8669C"
+      }
+    ],
+    "entities": [
+      {
+        "id": "home",
+        "type": "site",
+        "name": "Ma maison",
+        "kind": "house"
+      },
+      {
+        "id": "box",
+        "type": "router",
+        "name": "Routeur Horizon",
+        "siteId": "home",
+        "kind": "router",
+        "ips": [
+          "192.0.2.1"
+        ],
+        "parentId": "home"
+      },
+      {
+        "id": "lan",
+        "type": "network",
+        "name": "Réseau maison",
+        "siteId": "home",
+        "parentId": "box",
+        "kind": "network"
+      },
+      {
+        "id": "atelier",
+        "type": "host",
+        "name": "Serveur Atelier",
+        "siteId": "home",
+        "parentId": "box",
+        "kind": "server",
+        "ips": [
+          "192.0.2.10"
+        ]
+      },
+      {
+        "id": "coffre",
+        "type": "host",
+        "name": "Serveur Coffre",
+        "siteId": "home",
+        "parentId": "box",
+        "kind": "server",
+        "ips": [
+          "192.0.2.20"
+        ]
+      },
+      {
+        "id": "nuage",
+        "type": "host",
+        "name": "Hôte distant",
+        "siteId": "datacenter",
+        "provider": "Hébergeur Boréal",
+        "providerRole": "hosting",
+        "kind": "server",
+        "ips": [
+          "198.51.100.20"
+        ]
+      },
+      {
+        "id": "mesh",
+        "type": "access",
+        "name": "AsterMesh",
+        "accessKind": "vpn",
+        "provider": "AsterMesh",
+        "kind": "network"
+      },
+      {
+        "id": "relay",
+        "type": "access",
+        "name": "Relais Transit",
+        "accessKind": "relay",
+        "provider": "Hébergeur Boréal",
+        "kind": "server",
+        "endpoint": {
+          "ip": "198.51.100.10",
+          "port": 44444
+        },
+        "ips": [
+          "198.51.100.10"
+        ]
+      },
+      {
+        "id": "passage",
+        "type": "access",
+        "name": "Passage public",
+        "accessKind": "tunnel",
+        "provider": "Tunnel Passage",
+        "kind": "cloud"
+      },
+      {
+        "id": "direct",
+        "type": "access",
+        "name": "Accès direct HTTPS",
+        "accessKind": "direct",
+        "kind": "network"
+      }
+    ],
+    "services": [
+      {
+        "id": "cinema",
+        "name": "Médiathèque",
+        "hostId": "atelier",
+        "sessions": true
+      },
+      {
+        "id": "docs",
+        "name": "Documents",
+        "hostId": "coffre"
+      },
+      {
+        "id": "forge",
+        "name": "Forge distante",
+        "hostId": "nuage"
+      }
+    ],
+    "hosts": [],
+    "inventory": {
+      "hardware": {},
+      "declared": {}
+    },
+    "automationInventory": {
+      "devices": [
+        {
+          "id": "lamp-a",
+          "name": "Lampe cuisine",
+          "room": "Cuisine",
+          "kind": "light",
+          "systems": [
+            "ikea"
+          ]
+        },
+        {
+          "id": "lamp-b",
+          "name": "Éclairage table",
+          "room": "Cuisine",
+          "kind": "light",
+          "systems": [
+            "ikea"
+          ]
+        },
+        {
+          "id": "meter",
+          "name": "Prise atelier",
+          "room": "Bureau",
+          "kind": "outlet",
+          "systems": [
+            "homeassistant"
+          ],
+          "powerMeter": true,
+          "protectedAlwaysOn": true
+        }
+      ],
+      "sources": [
+        "Démonstration fictive"
+      ]
+    },
+    "systems": [],
+    "links": {},
+    "nodeLinks": {}
+  },
+  "source": {
+    "id": "demo",
+    "serviceIds": [
+      "cinema",
+      "docs",
+      "forge"
+    ],
+    "includeMediaTitles": true
+  },
+  "document": {
+    "version": 2,
+    "checkedAt": "2026-11-30T22:18:14.233226+00:00",
+    "entities": [
+      {
+        "id": "demo:phone",
+        "type": "device",
+        "name": "Téléphone Alex",
+        "kind": "phone",
+        "ips": [
+          "203.0.113.40"
+        ],
+        "owner": "Alex",
+        "siteId": "remote",
+        "systems": [],
+        "bands": [],
+        "presence": "online",
+        "checkedAt": "2026-11-30T22:18:14.233226+00:00",
+        "connectorId": "demo"
+      },
+      {
+        "id": "demo:laptop",
+        "type": "device",
+        "name": "Portable Camille",
+        "kind": "computer",
+        "ips": [
+          "203.0.113.50"
+        ],
+        "owner": "Camille",
+        "siteId": "remote",
+        "systems": [],
+        "bands": [],
+        "presence": "online",
+        "checkedAt": "2026-11-30T22:18:14.233226+00:00",
+        "connectorId": "demo"
+      },
+      {
+        "id": "demo:local",
+        "type": "device",
+        "name": "Tablette Alex",
+        "kind": "tablet",
+        "ips": [
+          "192.0.2.101"
+        ],
+        "hardwareId": "demo-hardware",
+        "owner": "Alex",
+        "siteId": "home",
+        "networkId": "lan",
+        "connectionType": "wifi",
+        "systems": [],
+        "bands": [
+          "5 GHz"
+        ],
+        "presence": "online",
+        "checkedAt": "2026-11-30T22:18:14.233226+00:00",
+        "connectorId": "demo"
+      },
+      {
+        "id": "demo:direct",
+        "type": "device",
+        "name": "Ordinateur inconnu",
+        "kind": "computer",
+        "ips": [
+          "203.0.113.60"
+        ],
+        "siteId": "remote",
+        "systems": [],
+        "bands": [],
+        "presence": "online",
+        "checkedAt": "2026-11-30T22:18:14.233226+00:00",
+        "connectorId": "demo"
+      }
+    ],
+    "links": [],
+    "observations": [
+      {
+        "id": "demo:one",
+        "deviceId": "demo:phone",
+        "serviceId": "docs",
+        "kind": "transfer",
+        "usageEvidence": "observed",
+        "state": "active",
+        "personId": null,
+        "accountName": "",
+        "deviceName": "",
+        "path": [
+          "demo:phone",
+          "relay",
+          "mesh",
+          "box",
+          "coffre",
+          "docs"
+        ],
+        "evidence": "observed",
+        "checkedAt": "2026-11-30T22:18:14.233226+00:00",
+        "expiresAt": null,
+        "traffic": {
+          "status": "measured",
+          "downBps": 1200000,
+          "upBps": 40000,
+          "windowSeconds": 15,
+          "scope": "session"
+        },
+        "mediaTitle": "",
+        "quality": "",
+        "connectorId": "demo"
+      },
+      {
+        "id": "demo:two",
+        "deviceId": "demo:laptop",
+        "serviceId": "cinema",
+        "kind": "playback",
+        "usageEvidence": "observed",
+        "state": "paused",
+        "personId": null,
+        "accountName": "",
+        "deviceName": "",
+        "path": [
+          "demo:laptop",
+          "passage",
+          "box",
+          "atelier",
+          "cinema"
+        ],
+        "evidence": "configured",
+        "checkedAt": "2026-11-30T22:18:14.233226+00:00",
+        "expiresAt": null,
+        "traffic": {
+          "status": "estimated",
+          "downBps": 2800000,
+          "scope": "playback"
+        },
+        "mediaTitle": "Film fictif",
+        "quality": "1080p",
+        "connectorId": "demo"
+      },
+      {
+        "id": "demo:three",
+        "deviceId": "demo:direct",
+        "serviceId": "forge",
+        "kind": "transfer",
+        "usageEvidence": "observed",
+        "state": "active",
+        "personId": null,
+        "accountName": "",
+        "deviceName": "",
+        "path": [
+          "demo:direct",
+          "direct",
+          "nuage",
+          "forge"
+        ],
+        "evidence": "observed",
+        "checkedAt": "2026-11-30T22:18:14.233226+00:00",
+        "expiresAt": null,
+        "traffic": {
+          "status": "measured",
+          "downBps": 550000,
+          "upBps": 7000,
+          "windowSeconds": 15,
+          "scope": "session"
+        },
+        "mediaTitle": "",
+        "quality": "",
+        "connectorId": "demo"
+      },
+      {
+        "id": "demo:local",
+        "deviceId": "demo:local",
+        "serviceId": "docs",
+        "kind": "foreground",
+        "usageEvidence": "observed",
+        "state": "active",
+        "personId": null,
+        "accountName": "",
+        "deviceName": "",
+        "path": [
+          "demo:local",
+          "lan",
+          "box",
+          "coffre",
+          "docs"
+        ],
+        "evidence": "observed",
+        "checkedAt": "2026-11-30T22:18:14.233226+00:00",
+        "expiresAt": "2026-11-30T22:18:59.233369+00:00",
+        "traffic": {
+          "status": "unavailable",
+          "scope": "connection"
+        },
+        "mediaTitle": "",
+        "quality": "",
+        "connectorId": "demo"
+      }
+    ],
+    "accounts": [
+      {
+        "id": "demo:account-a",
+        "serviceId": "cinema",
+        "name": "Camille",
+        "username": "compte-c",
+        "expirations": [
+          "2026-11-30T23:18:14.233380+00:00"
+        ],
+        "checkedAt": "2026-11-30T22:18:14.233226+00:00",
+        "connectorId": "demo"
+      }
+    ],
+    "capabilities": {
+      "identity": {
+        "state": "available",
+        "reason": "Source de démonstration fictive."
+      },
+      "presence": {
+        "state": "available",
+        "reason": "Source de démonstration fictive."
+      },
+      "routes": {
+        "state": "available",
+        "reason": "Source de démonstration fictive."
+      },
+      "traffic": {
+        "state": "partial",
+        "reason": "Source de démonstration fictive."
+      },
+      "usage": {
+        "state": "available",
+        "reason": "Source de démonstration fictive."
+      },
+      "accounts": {
+        "state": "partial",
+        "reason": "Source de démonstration fictive."
+      },
+      "power": {
+        "state": "partial",
+        "reason": "Source de démonstration fictive."
+      }
+    },
+    "completeSnapshot": true,
+    "connectorId": "demo"
+  },
+  "data": {
+    "network": {
+      "version": 2,
+      "checkedAt": "2026-11-30T22:18:14.233645+00:00",
+      "entities": [
+        {
+          "id": "home",
+          "type": "site",
+          "name": "Ma maison",
+          "kind": "house",
+          "ips": [],
+          "systems": [],
+          "bands": [],
+          "declared": true,
+          "presence": "configured",
+          "stale": false
+        },
+        {
+          "id": "box",
+          "type": "router",
+          "name": "Routeur Horizon",
+          "kind": "router",
+          "ips": [
+            "192.0.2.1"
+          ],
+          "siteId": "home",
+          "parentId": "home",
+          "systems": [],
+          "bands": [],
+          "declared": true,
+          "presence": "configured",
+          "stale": false
+        },
+        {
+          "id": "lan",
+          "type": "network",
+          "name": "Réseau maison",
+          "kind": "network",
+          "ips": [],
+          "siteId": "home",
+          "parentId": "box",
+          "systems": [],
+          "bands": [],
+          "declared": true,
+          "presence": "configured",
+          "stale": false
+        },
+        {
+          "id": "atelier",
+          "type": "host",
+          "name": "Serveur Atelier",
+          "kind": "server",
+          "ips": [
+            "192.0.2.10"
+          ],
+          "siteId": "home",
+          "parentId": "box",
+          "systems": [],
+          "bands": [],
+          "declared": true,
+          "presence": "configured",
+          "stale": false
+        },
+        {
+          "id": "coffre",
+          "type": "host",
+          "name": "Serveur Coffre",
+          "kind": "server",
+          "ips": [
+            "192.0.2.20"
+          ],
+          "siteId": "home",
+          "parentId": "box",
+          "systems": [],
+          "bands": [],
+          "declared": true,
+          "presence": "configured",
+          "stale": false
+        },
+        {
+          "id": "nuage",
+          "type": "host",
+          "name": "Hôte distant",
+          "kind": "server",
+          "ips": [
+            "198.51.100.20"
+          ],
+          "provider": "Hébergeur Boréal",
+          "providerRole": "hosting",
+          "siteId": "datacenter",
+          "systems": [],
+          "bands": [],
+          "declared": true,
+          "presence": "configured",
+          "stale": false
+        },
+        {
+          "id": "mesh",
+          "type": "access",
+          "name": "AsterMesh",
+          "kind": "network",
+          "ips": [],
+          "provider": "AsterMesh",
+          "accessKind": "vpn",
+          "systems": [],
+          "bands": [],
+          "declared": true,
+          "presence": "configured",
+          "stale": false
+        },
+        {
+          "id": "relay",
+          "type": "access",
+          "name": "Relais Transit",
+          "kind": "server",
+          "ips": [
+            "198.51.100.10"
+          ],
+          "provider": "Hébergeur Boréal",
+          "accessKind": "relay",
+          "systems": [],
+          "bands": [],
+          "declared": true,
+          "presence": "configured",
+          "endpoint": {
+            "ip": "198.51.100.10",
+            "port": 44444
+          },
+          "stale": false
+        },
+        {
+          "id": "passage",
+          "type": "access",
+          "name": "Passage public",
+          "kind": "cloud",
+          "ips": [],
+          "provider": "Tunnel Passage",
+          "accessKind": "tunnel",
+          "systems": [],
+          "bands": [],
+          "declared": true,
+          "presence": "configured",
+          "stale": false
+        },
+        {
+          "id": "direct",
+          "type": "access",
+          "name": "Accès direct HTTPS",
+          "kind": "network",
+          "ips": [],
+          "accessKind": "direct",
+          "systems": [],
+          "bands": [],
+          "declared": true,
+          "presence": "configured",
+          "stale": false
+        },
+        {
+          "id": "cinema",
+          "type": "service",
+          "name": "Médiathèque",
+          "kind": "device",
+          "ips": [],
+          "hostId": "atelier",
+          "systems": [],
+          "bands": [],
+          "declared": true,
+          "presence": "configured",
+          "stale": false
+        },
+        {
+          "id": "docs",
+          "type": "service",
+          "name": "Documents",
+          "kind": "device",
+          "ips": [],
+          "hostId": "coffre",
+          "systems": [],
+          "bands": [],
+          "declared": true,
+          "presence": "configured",
+          "stale": false
+        },
+        {
+          "id": "forge",
+          "type": "service",
+          "name": "Forge distante",
+          "kind": "device",
+          "ips": [],
+          "hostId": "nuage",
+          "systems": [],
+          "bands": [],
+          "declared": true,
+          "presence": "configured",
+          "stale": false
+        },
+        {
+          "id": "demo:phone",
+          "type": "device",
+          "name": "Téléphone Alex",
+          "kind": "phone",
+          "ips": [
+            "203.0.113.40"
+          ],
+          "owner": "Alex",
+          "siteId": "remote",
+          "systems": [],
+          "bands": [],
+          "presence": "online",
+          "checkedAt": "2026-11-30T22:18:14.233226+00:00",
+          "connectorId": "demo",
+          "stale": false
+        },
+        {
+          "id": "demo:laptop",
+          "type": "device",
+          "name": "Portable Camille",
+          "kind": "computer",
+          "ips": [
+            "203.0.113.50"
+          ],
+          "owner": "Camille",
+          "siteId": "remote",
+          "systems": [],
+          "bands": [],
+          "presence": "online",
+          "checkedAt": "2026-11-30T22:18:14.233226+00:00",
+          "connectorId": "demo",
+          "stale": false
+        },
+        {
+          "id": "demo:local",
+          "type": "device",
+          "name": "Tablette Alex",
+          "kind": "tablet",
+          "ips": [
+            "192.0.2.101"
+          ],
+          "hardwareId": "demo-hardware",
+          "owner": "Alex",
+          "siteId": "home",
+          "networkId": "lan",
+          "connectionType": "wifi",
+          "systems": [],
+          "bands": [
+            "5 GHz"
+          ],
+          "presence": "online",
+          "checkedAt": "2026-11-30T22:18:14.233226+00:00",
+          "connectorId": "demo",
+          "stale": false
+        },
+        {
+          "id": "demo:direct",
+          "type": "device",
+          "name": "Ordinateur inconnu",
+          "kind": "computer",
+          "ips": [
+            "203.0.113.60"
+          ],
+          "siteId": "remote",
+          "systems": [],
+          "bands": [],
+          "presence": "online",
+          "checkedAt": "2026-11-30T22:18:14.233226+00:00",
+          "connectorId": "demo",
+          "stale": false
+        }
+      ],
+      "links": [],
+      "observations": [
+        {
+          "id": "demo:one",
+          "deviceId": "demo:phone",
+          "serviceId": "docs",
+          "kind": "transfer",
+          "usageEvidence": "observed",
+          "state": "active",
+          "personId": null,
+          "accountName": "",
+          "deviceName": "",
+          "path": [
+            "demo:phone",
+            "relay",
+            "mesh",
+            "box",
+            "coffre",
+            "docs"
+          ],
+          "evidence": "observed",
+          "checkedAt": "2026-11-30T22:18:14.233226+00:00",
+          "expiresAt": null,
+          "traffic": {
+            "status": "measured",
+            "downBps": 1200000,
+            "upBps": 40000,
+            "windowSeconds": 15,
+            "scope": "session"
+          },
+          "mediaTitle": "",
+          "quality": "",
+          "connectorId": "demo",
+          "stale": false
+        },
+        {
+          "id": "demo:two",
+          "deviceId": "demo:laptop",
+          "serviceId": "cinema",
+          "kind": "playback",
+          "usageEvidence": "observed",
+          "state": "paused",
+          "personId": null,
+          "accountName": "",
+          "deviceName": "",
+          "path": [
+            "demo:laptop",
+            "passage",
+            "box",
+            "atelier",
+            "cinema"
+          ],
+          "evidence": "configured",
+          "checkedAt": "2026-11-30T22:18:14.233226+00:00",
+          "expiresAt": null,
+          "traffic": {
+            "status": "estimated",
+            "downBps": 2800000,
+            "scope": "playback"
+          },
+          "mediaTitle": "Film fictif",
+          "quality": "1080p",
+          "connectorId": "demo",
+          "stale": false
+        },
+        {
+          "id": "demo:three",
+          "deviceId": "demo:direct",
+          "serviceId": "forge",
+          "kind": "transfer",
+          "usageEvidence": "observed",
+          "state": "active",
+          "personId": null,
+          "accountName": "",
+          "deviceName": "",
+          "path": [
+            "demo:direct",
+            "direct",
+            "nuage",
+            "forge"
+          ],
+          "evidence": "observed",
+          "checkedAt": "2026-11-30T22:18:14.233226+00:00",
+          "expiresAt": null,
+          "traffic": {
+            "status": "measured",
+            "downBps": 550000,
+            "upBps": 7000,
+            "windowSeconds": 15,
+            "scope": "session"
+          },
+          "mediaTitle": "",
+          "quality": "",
+          "connectorId": "demo",
+          "stale": false
+        },
+        {
+          "id": "demo:local",
+          "deviceId": "demo:local",
+          "serviceId": "docs",
+          "kind": "foreground",
+          "usageEvidence": "observed",
+          "state": "active",
+          "personId": null,
+          "accountName": "",
+          "deviceName": "",
+          "path": [
+            "demo:local",
+            "lan",
+            "box",
+            "coffre",
+            "docs"
+          ],
+          "evidence": "observed",
+          "checkedAt": "2026-11-30T22:18:14.233226+00:00",
+          "expiresAt": "2026-11-30T22:18:59.233369+00:00",
+          "traffic": {
+            "status": "unavailable",
+            "scope": "connection"
+          },
+          "mediaTitle": "",
+          "quality": "",
+          "connectorId": "demo",
+          "stale": false
+        }
+      ],
+      "accounts": [
+        {
+          "id": "demo:account-a",
+          "serviceId": "cinema",
+          "name": "Camille",
+          "username": "compte-c",
+          "expirations": [
+            "2026-11-30T23:18:14.233380+00:00"
+          ],
+          "checkedAt": "2026-11-30T22:18:14.233226+00:00",
+          "connectorId": "demo",
+          "stale": false
+        }
+      ],
+      "sources": [
+        {
+          "id": "demo",
+          "name": "demo",
+          "provider": "",
+          "status": "ok",
+          "checkedAt": "2026-11-30T22:18:14.233226+00:00",
+          "error": null,
+          "completeSnapshot": true
+        }
+      ],
+      "capabilities": [
+        {
+          "connectorId": "demo",
+          "provider": "",
+          "items": {
+            "identity": {
+              "state": "available",
+              "reason": "Source de démonstration fictive."
+            },
+            "presence": {
+              "state": "available",
+              "reason": "Source de démonstration fictive."
+            },
+            "routes": {
+              "state": "available",
+              "reason": "Source de démonstration fictive."
+            },
+            "traffic": {
+              "state": "partial",
+              "reason": "Source de démonstration fictive."
+            },
+            "usage": {
+              "state": "available",
+              "reason": "Source de démonstration fictive."
+            },
+            "accounts": {
+              "state": "partial",
+              "reason": "Source de démonstration fictive."
+            },
+            "power": {
+              "state": "partial",
+              "reason": "Source de démonstration fictive."
+            }
+          },
+          "current": true
+        }
+      ]
+    },
+    "feeds": {
+      "services": {
+        "status": "ok",
+        "checkedAt": "2026-11-30T22:18:14.233647+00:00",
+        "data": {
+          "rows": [
+            {
+              "id": "cinema",
+              "name": "Médiathèque",
+              "reachable": true,
+              "checkedAt": "2026-11-30T22:18:14.233647+00:00",
+              "latencyMs": 3
+            },
+            {
+              "id": "docs",
+              "name": "Documents",
+              "reachable": true,
+              "checkedAt": "2026-11-30T22:18:14.233647+00:00",
+              "latencyMs": 3
+            },
+            {
+              "id": "forge",
+              "name": "Forge distante",
+              "reachable": true,
+              "checkedAt": "2026-11-30T22:18:14.233647+00:00",
+              "latencyMs": 3
+            }
+          ]
+        }
+      },
+      "electricity": {
+        "status": "ok",
+        "checkedAt": "2026-11-30T22:18:14.233647+00:00",
+        "data": {
+          "devices": [
+            {
+              "id": "lamp-a",
+              "name": "Lampe cuisine",
+              "room": "Cuisine",
+              "kind": "light",
+              "systems": [
+                "ikea"
+              ]
+            },
+            {
+              "id": "lamp-b",
+              "name": "Éclairage table",
+              "room": "Cuisine",
+              "kind": "light",
+              "systems": [
+                "ikea"
+              ]
+            },
+            {
+              "id": "meter",
+              "name": "Prise atelier",
+              "room": "Bureau",
+              "kind": "outlet",
+              "systems": [
+                "homeassistant"
+              ],
+              "powerMeter": true,
+              "protectedAlwaysOn": true
+            }
+          ],
+          "rows": [
+            {
+              "id": "meter",
+              "reachable": true,
+              "powerW": 80,
+              "powerObservedAt": "2026-11-30T22:18:14.233647+00:00",
+              "source": "Démonstration"
+            }
+          ],
+          "states": [
+            {
+              "id": "lamp-a",
+              "kind": "light",
+              "state": "on"
+            },
+            {
+              "id": "lamp-b",
+              "kind": "light",
+              "state": "off"
+            },
+            {
+              "id": "meter",
+              "kind": "outlet",
+              "state": "on"
+            }
+          ]
+        }
+      }
+    },
+    "services": [
+      {
+        "id": "cinema",
+        "name": "Médiathèque",
+        "reachable": true,
+        "checkedAt": "2026-11-30T22:18:14.233650+00:00",
+        "latencyMs": 3
+      },
+      {
+        "id": "docs",
+        "name": "Documents",
+        "reachable": true,
+        "checkedAt": "2026-11-30T22:18:14.233650+00:00",
+        "latencyMs": 3
+      },
+      {
+        "id": "forge",
+        "name": "Forge distante",
+        "reachable": true,
+        "checkedAt": "2026-11-30T22:18:14.233650+00:00",
+        "latencyMs": 3
+      }
+    ]
+  }
+}

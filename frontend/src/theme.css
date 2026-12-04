@@ -1,0 +1,68 @@
+:root{--surface:#fff;--surface-soft:#f7faf8;--surface-raised:#eef4f0}
+.page-actions{display:flex;align-items:center;justify-content:flex-end;gap:9px;flex-wrap:wrap;flex-shrink:0}
+.appearance-control,.install-app{display:flex;align-items:center;gap:7px;min-height:39px;border:1px solid var(--line);border-radius:6px;background:var(--surface);padding:8px 10px;font-size:12px;color:var(--ink)}
+.appearance-control select{border:0;background:transparent;color:inherit;max-width:100px;min-height:21px}
+.install-app:hover{border-color:var(--green)}
+.install-dialog{width:min(470px,calc(100vw - 28px));max-height:85vh;overflow:auto;border:1px solid var(--line);border-radius:14px;padding:28px;background:var(--surface);color:var(--ink);box-shadow:0 20px 100px #0004}
+.install-dialog::backdrop{background:#071b2a88;backdrop-filter:blur(3px)}
+.install-close{float:right;padding:4px}.install-dialog>img{border-radius:14px;display:block;margin-bottom:18px}
+.install-dialog h2{font-size:22px}.install-dialog p{font-size:13px;line-height:1.8;margin-top:14px}.install-note{color:var(--muted)}
+.install-done{display:block;margin-top:22px;width:100%;padding:12px;border-radius:7px;background:var(--green);color:white;font-weight:600}
+html[data-theme="dark"]{--bg:#10191f;--navy:#0d171d;--ink:#e0ece7;--muted:#a6bcb2;--line:#34474d;--green:#84d1b5;--surface:#1b2a30;--surface-soft:#152329;--surface-raised:#25383c;color-scheme:dark}
+html[data-theme="dark"] :is(.refresh,.summary,.table-panel,.search,.device-catalog,.catalog-list,.catalog-groups button,.catalog-secondary button,.catalog-back,.ov-stats,.ov-stats button,.ov-panel,.ov-hosts,.service-workspace,.health-compact,.health-service,.activity-service-picker button,.activity-detail,.activity-section,.service-rates,.service-health-summary,.domo-map,.infra-map,.network-map,.layout-editor,dialog){background:var(--surface);color:var(--ink);border-color:var(--line)}
+html[data-theme="dark"] :is(input,select,textarea){color:var(--ink);background:var(--surface-soft);border-color:var(--line)}
+html[data-theme="dark"] :is(.page-head time,.device-cell strong,.catalog-device strong,.ov-device strong,.ov-stats strong,.ov-services strong,.ov-host-head strong,.ov-host-row strong,.service-intro h2,.service-person strong,.health-name strong,.health-host,.activity-service-picker strong,.summary strong){color:var(--ink)}
+html[data-theme="dark"] :is(th,.health-table th,.catalog-table th,.ov-table th,.popup-host-head){background:var(--surface-soft);color:var(--muted);border-color:var(--line)}
+html[data-theme="dark"] :is(td,.catalog-table td,.health-table td,.ov-table td,footer,.service-row,.catalog-list-head,.domo-toolbar,.infra-toolbar,.map-toolbar,.map-legend,.map-device-legend,.popup-section){border-color:var(--line)}
+html[data-theme="dark"] :is(tbody tr:hover,.ov-tabs,.ov-map-links button,.router-state,.evidence,.device-icon,.catalog-device-icon,.ov-device-icon,.catalog-source-note,.catalog-source-note details,.coverage-list,.service-measurement,.activity-players article,.service-transfers article,.popup-technical,.popup-host-table,.map-host-network,.domo-systems button,.infra-groups button,.map-focus button,.map-zoom button,.domo-zoom button,.infra-zoom button,.infra-edit-actions button,.infra-known-toggle,.domo-room-toggle,.map-browse-devices,.domo-heading>button,.infra-heading>button){background:var(--surface-soft);border-color:var(--line);color:var(--ink)}
+html[data-theme="dark"] :is(.map-viewport,.infra-viewport,.domo-viewport,.layout-canvas){background-color:#101d21;background-image:radial-gradient(#35504a .7px,transparent .7px)}
+/* Map cards contain legacy inline white backgrounds. Keep identity strips,
+   individual strokes and person/system colours intact; change only the card. */
+html[data-theme="dark"] .map-node{background:var(--surface)!important;color:var(--ink)}
+html[data-theme="dark"] .map-node :is(strong,b){color:var(--ink)}
+html[data-theme="dark"] .map-node :is(small,.map-node-ip,.map-host-compact-row,.map-direction-rates,.map-node-rate,.map-tail-summary-note,.map-relay-summary-note,.map-host-shared-power,.map-app-presence,.map-app-device,.map-client-network,.domo-room-power,.domo-device-power,.domo-group-summary){color:var(--muted);border-color:var(--line)}
+html[data-theme="dark"] :is(.map-heading,.domo-heading,.infra-heading){color:var(--ink)}
+html[data-theme="dark"] :is(.map-link-label,.map-color-tooltip,.map-instruction,.infra-instruction,.domo-instruction,.map-edit-status,.infra-edit-status){background:var(--surface-soft);color:var(--muted);border-color:var(--line)}
+html[data-theme="dark"] :is(.map-color-tooltip strong,.map-color-tooltip b,.map-link-label small){color:var(--ink)}
+html[data-theme="dark"] :is(.map-edge.idle,.infra-lines path,.domo-lines path){stroke:#476156}
+html[data-theme="dark"] dialog :is(h2,h3,h4,strong,b,dd){color:var(--ink)}
+html[data-theme="dark"] dialog :is(p,dt,small,.popup-subtitle,.popup-identity,.popup-muted,.detail-subtitle){color:var(--muted)}
+html[data-theme="dark"] :is(.popup-metric,.popup-device,.map-route-cards article,.infra-evidence,.domo-electricity-detail,.ov-explanations,.ov-panel-note,.ov-info){background:var(--surface-soft);color:var(--muted);border-color:var(--line)}
+html[data-theme="dark"] :is(.notice,.ov-warning,.service-data-warning){background:#352c1c;border-color:#6c5730;color:#f2d6a3}
+html[data-theme="dark"] :is(.notice.error,.service-alarm-summary){background:#3b2228;border-color:#9c4d5a;color:#ffc5cd}
+html[data-theme="dark"] :is(.domo-systems button[aria-pressed="true"],.catalog-groups button[aria-pressed="true"],.catalog-secondary button[aria-pressed="true"],.ov-tabs button[aria-pressed="true"],.health-filters button[aria-pressed="true"]){background:#24483d;color:#c3f4df;border-color:#78cba9}
+html[data-theme="dark"] :is(.health-state.up,.service-state.ok,.presence.online,.catalog-state.online){color:#a3e6ca}
+html[data-theme="dark"] :is(.health-state.down,.service-signal.down){color:#ffc1c9}
+html[data-theme="dark"] :is(.health-state.unknown,.service-state,.presence.uncertain,.presence.stale){color:#ebca91}
+html[data-theme="dark"] .install-done{background:#84d1b5;color:#102d22}
+html[data-theme="dark"] :is(.ov-link,.service-text-button,.health-row-actions button,.health-actions button){color:#a3dfc9}
+@media(max-width:1050px){.page-head{flex-wrap:wrap}.page-actions{margin-left:auto}}
+@media(max-width:600px){.page-head{gap:14px}.page-actions{width:100%;justify-content:flex-end;gap:7px}.page-actions .refresh{padding:8px 10px}.install-long{display:none}.install-dialog{padding:23px}}
+html[data-theme="dark"] :is(h1,h2,h3,h4){color:var(--ink)}
+html[data-theme="dark"] :is(.ov-search,.ov-host-head,.map-router,.map-focus,.map-selection,.map-relay-label,.popup-rates>div,.popup-playback,.discovery-panel,.service-icon,.health-table-wrap,.health-host>ul,.map-dialog .map-direction-rates){background:var(--surface-soft);color:var(--ink);border-color:var(--line)}
+html[data-theme="dark"] :is(.ov-search input,.ov-host-row>span,.health-name,.health-table td,.ov-table td,.map-router summary){color:var(--ink)}
+html[data-theme="dark"] :is(.ov-activity.is-active,.health-service-main strong,.service-health-summary strong){color:#a3dfc9}
+html[data-theme="dark"] :is(.health-table tbody tr,.health-table tbody td){background:var(--surface)}
+html[data-theme="dark"] :is(.health-table tbody tr:hover,.health-table tbody tr:hover td){background:var(--surface-raised)}
+html[data-theme="dark"] :is(.map-note,.map-accessible,.map-legend span,.map-device-legend>span,.map-heading p,.infra-heading p,.infra-caption,.infra-sources,.domo-heading p,.domo-note,.domo-color-note,.domo-list,.ov-explanations summary,.ov-host-head,.ov-host-row>span:before,.health-service-main small){color:var(--muted)}
+html[data-theme="dark"] .domo-power-state.off{background:#26383b;color:#becfc6;border-color:#405c50}
+html[data-theme="dark"] .network-map .map-node[data-active="false"]{border-color:var(--line)}
+html[data-theme="dark"] .map-edge{stroke:#4c655c}
+html[data-theme="dark"]{--map-line-separator:#101d21}
+html[data-theme="dark"] .application-sessions{background:var(--surface);border-color:var(--line)}
+html[data-theme="dark"] .session-limit{background:var(--surface-soft);color:var(--muted)}
+html[data-theme="dark"] :is(.session-facts strong,.session-person strong){color:var(--ink)}
+html[data-theme="dark"] :is(.session-grid,.session-accounts li,.application-session+section){border-color:var(--line)}
+html[data-theme="dark"] :is(.application-session header p,.session-explanation,.session-person small,.session-facts small){color:var(--muted)}
+/* Optional neutral dark palette; the original dark theme stays unchanged. */
+html[data-theme="dark"][data-dark-palette="gray"]{--bg:#1e1e1e;--navy:#191919;--ink:#ededed;--muted:#b5b5b5;--line:#454545;--surface:#292929;--surface-soft:#242424;--surface-raised:#343434;--map-line-separator:#202020}
+html[data-theme="dark"][data-dark-palette="gray"] :is(.map-viewport,.infra-viewport,.domo-viewport,.layout-canvas){background-color:#202020;background-image:radial-gradient(#454545 .7px,transparent .7px)}
+html[data-theme="dark"][data-dark-palette="gray"] :is(.map-edge,.map-edge.idle,.infra-lines path,.domo-lines path){stroke:#686868}
+html[data-theme="dark"][data-dark-palette="gray"] .domo-power-state.off{background:#303030;color:#c8c8c8;border-color:#505050}
+html[data-theme="dark"][data-dark-palette="gray"] .sidebar{color:#c9c9c9}
+html[data-theme="dark"][data-dark-palette="gray"] .sidebar nav button{color:#bcbcbc}
+html[data-theme="dark"][data-dark-palette="gray"] .sidebar nav button.selected{color:#effbf5}
+html[data-theme="dark"][data-dark-palette="gray"] .sidebar nav button:hover{background:#343434;color:#fff}
+html[data-theme="dark"][data-dark-palette="gray"] :is(.brand-small,.private-note small){color:#ababab}
+html[data-theme="dark"][data-dark-palette="gray"] .private-note{border-color:var(--line)}
+html[data-theme="dark"][data-dark-palette="gray"] dialog::backdrop{background:#0008}

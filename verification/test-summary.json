@@ -1,0 +1,8 @@
+{
+  "pythonTests": 12,
+  "nodeModelAndCacheTests": 27,
+  "bundledRuntimeTests": "PASS arm64 and x86_64 via Rosetta",
+  "fixtures": "synthetic only",
+  "personalDataScan": "PASS source, compiled assets, tests and docs; third-party licenses and official runtimes excluded",
+  "platformWindows": "ZIP build and archive integrity verified; native execution pending"
+}

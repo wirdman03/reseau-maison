@@ -1,0 +1,14 @@
+{
+  "python": "3.15.2",
+  "officialSource": "https://www.python.org/downloads/release/python-3152/",
+  "runtimes": {
+    "mac": {
+      "filename": "python-3.15.2-macos11.pkg",
+      "sha256": "2c6104475535b720b45774c68b0dfc9fcca2235353cf9ff81e05488f89845396"
+    },
+    "win": {
+      "filename": "python-3.15.2-embed-amd64.zip",
+      "sha256": "d012f3aa29cf07436dae8aea1fec0fd195c2612a0b059b1f915ae0afb9ad1f62"
+    }
+  }
+}

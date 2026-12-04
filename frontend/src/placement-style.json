@@ -1,0 +1,13 @@
+{
+ "version": 1,
+ "network": {"wifiStep":210,"externalStepX":250,"externalStepY":230,"externalOffsetY":660,"relayOffsetX":-70,"serviceStep":250},
+ "infrastructure": {
+  "default":{"columns":[-103,103],"firstY":210,"stepY":225},
+  "tailscale":{"columns":[-200],"firstY":210,"stepY":235},
+  "relays":{"columns":[0],"firstY":210,"stepY":230},
+  "plex":{"columns":[0],"firstY":210,"stepY":230},
+  "hosted":{"columns":[-180,170],"firstY":220,"stepY":240},
+  "ikea":{"columns":[-240,220],"firstY":220,"stepY":250}
+ },
+ "automation":{"roomStep":250,"deviceStep":230}
+}
