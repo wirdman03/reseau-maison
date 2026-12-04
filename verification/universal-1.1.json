@@ -1,0 +1,79 @@
+{
+  "version": "1.1.0-beta.1",
+  "date": "2026-12-04",
+  "release": "https://github.com/wirdman03/reseau-maison/releases/tag/v1.1.0-beta.1",
+  "sourceCommit": "517081fce0b15290ad50bcc7b15bbcb03951eea1",
+  "workflow": "https://github.com/wirdman03/reseau-maison/actions/runs/47390576632",
+  "ciWindows": "passed",
+  "ciMacOS15Intel": "passed",
+  "publicAssetChecksumsVerified": true,
+  "publicSourceMatchesCommit": true,
+  "sourceFileCount": 176,
+  "windowsZipCRCVerified": true,
+  "syntheticEquipmentOnly": true,
+  "assets": [
+    {
+      "name": "Reseau-maison-Local-1.1.0-beta.1-mac-universal.dmg",
+      "bytes": 278161901,
+      "sha256": "eb3981cbd3e777b9846b54ea2dc8447c0147fc5d008d37ce662bfaee45f5e4d9",
+      "url": "https://github.com/wirdman03/reseau-maison/releases/download/v1.1.0-beta.1/Reseau-maison-Local-1.1.0-beta.1-mac-universal.dmg"
+    },
+    {
+      "name": "Reseau-maison-Local-1.1.0-beta.1-sources.zip",
+      "bytes": 1704081,
+      "sha256": "4531d3f899f0a3746accdde32d8b4dae13c2019cd67c028967a90c866a4328db",
+      "url": "https://github.com/wirdman03/reseau-maison/releases/download/v1.1.0-beta.1/Reseau-maison-Local-1.1.0-beta.1-sources.zip"
+    },
+    {
+      "name": "Reseau-maison-Local-1.1.0-beta.1-win-x64.exe",
+      "bytes": 133633778,
+      "sha256": "d916afc1b00e9e07845982049e17f39beee8cc4e0a726db56ab61e4ea416984e",
+      "url": "https://github.com/wirdman03/reseau-maison/releases/download/v1.1.0-beta.1/Reseau-maison-Local-1.1.0-beta.1-win-x64.exe"
+    },
+    {
+      "name": "Reseau-maison-Local-1.1.0-beta.1-win-x64.zip",
+      "bytes": 167701066,
+      "sha256": "9db9cb78916c5645c208e4410cd094c5b42cb3e865a3e80b519fd0bb0f088972",
+      "url": "https://github.com/wirdman03/reseau-maison/releases/download/v1.1.0-beta.1/Reseau-maison-Local-1.1.0-beta.1-win-x64.zip"
+    },
+    {
+      "name": "SHA256SUMS.txt",
+      "bytes": 632,
+      "sha256": "2be76e1b14f8da49b365677f9c5420d18cd751b35a8ec8f36222d1f1b407111b",
+      "url": "https://github.com/wirdman03/reseau-maison/releases/download/v1.1.0-beta.1/SHA256SUMS.txt"
+    },
+    {
+      "name": "verification-macos.json",
+      "bytes": 455,
+      "sha256": "a08e242e85dccb3a722a9c18434d7733b27b1aa4f24217d643a116b4d41397bf",
+      "url": "https://github.com/wirdman03/reseau-maison/releases/download/v1.1.0-beta.1/verification-macos.json"
+    },
+    {
+      "name": "verification-windows.json",
+      "bytes": 476,
+      "sha256": "104d6ef9b4ba3c926157f9410080047621eaeac1e20f0ba23424b48f2c8b3d44",
+      "url": "https://github.com/wirdman03/reseau-maison/releases/download/v1.1.0-beta.1/verification-windows.json"
+    }
+  ],
+  "publicDMGAppleSiliconMacOS15": "passed via LaunchServices with fresh state, encrypted generic API persistence and manual topology",
+  "macOS26": "unqualified; prior packaged engine timed out on GitHub runner 26.7.2",
+  "distributionCertificates": false,
+  "notarized": false,
+  "localPython": {
+    "passed": 25,
+    "skippedWindowsOnly": 3
+  },
+  "localNode": {
+    "passed": 30
+  },
+  "skillValidated": true,
+  "browserSyntheticFlows": [
+    "welcome",
+    "manual router and LAN",
+    "generic light with custom systems",
+    "CSV preview and activation",
+    "domotic view"
+  ],
+  "browserFinalConsoleErrors": 0,
+  "browserFinalConsoleWarnings": 0
+}

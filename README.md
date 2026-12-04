@@ -2,13 +2,13 @@
 
 [![Tests et téléchargements](https://github.com/wirdman03/reseau-maison/actions/workflows/desktop.yml/badge.svg)](https://github.com/wirdman03/reseau-maison/actions/workflows/desktop.yml)
 
-[Télécharger la dernière bêta](https://github.com/wirdman03/reseau-maison/releases) · [Toutes les versions](https://github.com/wirdman03/reseau-maison/releases) · [Rapport de la recette locale](verification/VERIFICATION.md)
+[Télécharger la dernière bêta](https://github.com/wirdman03/reseau-maison/releases) · [Toutes les versions](https://github.com/wirdman03/reseau-maison/releases) · [Rapport de la recette locale](verification/UNIVERSAL-1.1.md)
 
 Une application de bureau libre pour comprendre son réseau : appareils, services, connexions et domotique, avec des plans personnels et une disposition automatique fondée sur les liens connus.
 
 **Bêta 1.1.0-beta.1 · macOS 13 ou plus récent, Intel et Apple Silicon · Windows 10/11 x64.** Les contrôles natifs Windows et macOS sont exécutés par GitHub Actions avant la publication des téléchargements. La recette locale et ses limites sont conservées dans `verification/`. Les appareils et firmwares réels restent à vérifier selon leur connecteur.
 
-Qualification actuelle : macOS 15 Intel et Apple Silicon, et machine Windows GitHub. **macOS 26 reste à qualifier** après un blocage du moteur sur le runner GitHub 26.7.2 ; voir le [rapport détaillé](verification/VERIFICATION.md). Le minimum macOS 13 déclaré par le moteur ne signifie pas que toutes les versions ont été testées.
+Qualification actuelle : macOS 15 Intel et Apple Silicon, et machine Windows GitHub. **macOS 26 reste à qualifier** après un blocage du moteur sur le runner GitHub 26.7.2 ; voir le [rapport détaillé](verification/UNIVERSAL-1.1.md). Le minimum macOS 13 déclaré par le moteur ne signifie pas que toutes les versions ont été testées.
 
 ## Installer et commencer
 
@@ -94,7 +94,7 @@ Le script crée un espace de compilation séparé dans le cache utilisateur. Les
 
 Les scénarios `tests/test_guided.py` et `tests/test_crypto.py` n’utilisent que des équipements et clés fictifs. `tests/desktop_smoke.py` vérifie l’application native, le moteur inclus, le coffre système et la réouverture. Le workflow fournit ces mêmes contrôles sur Windows et macOS. Consulter son résultat pour le commit concerné ; une version téléchargeable est publiée uniquement après la réussite des deux jobs.
 
-Voir [les résultats et limites de validation](verification/VERIFICATION.md).
+Voir [les résultats et limites de validation](verification/UNIVERSAL-1.1.md).
 
 ## Licence
 

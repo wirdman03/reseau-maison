@@ -1,0 +1,17 @@
+{
+  "nativeLaunch": true,
+  "freshState": true,
+  "noDefaultSources": true,
+  "nodeIntegration": false,
+  "authenticationRequired": true,
+  "encryptedVault": true,
+  "persistentAccessAfterRestart": true,
+  "genericApiAfterRestart": true,
+  "manualTopologyPreserved": true,
+  "onboardingNotRepeated": true,
+  "stableOrigin": true,
+  "syntheticEquipmentOnly": true,
+  "platform": "darwin",
+  "requestedArchitecture": "arm64",
+  "launchMode": "launch-services"
+}
